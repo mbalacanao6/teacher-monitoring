@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teacher Monitoring</title>
+<style>img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="google" content="notranslate">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, premium: a principal's private ledger, quiet and exact
+   IDEA an engraved faculty register: midnight cover, champagne-gold rules, fine serif numerals
+   PICTURE the compliance grid, teachers x areas, in soft jewel tints
+   COLOUR white ground, midnight #0d1626 band, champagne gold #b8964a, emerald, ochre, garnet for status
+   TYPE Cormorant Garamond (display, numerals) + Manrope (interface)
+   LAYOUT midnight header band with crest and gold-underlined tabs; finding + figures; grid wide beside "pinakamadalas na kulang"; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#090e18);--panel:light-dark(#ffffff,#0f1624);--soft:light-dark(#f5f4f0,#151d2d);--line:light-dark(#e6e2d8,#222b3c);--ink:light-dark(#0f1726,#ece8de);--mute:light-dark(#6b6f7a,#9aa1b0);--navy:#0d1626;--blue:light-dark(#0d1626,#e2c779);--gold:light-dark(#b8964a,#d9bc72);--gold2:light-dark(#8f7032,#b8964a);--green:light-dark(#1d6f55,#4cc39a);--amber:light-dark(#a87420,#e0a94a);--red:light-dark(#9e2a3a,#f0707f);--na:light-dark(#f1efe9,#182133);--shadow:0 1px 2px rgba(13,22,38,.05),0 10px 30px -12px rgba(13,22,38,.14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.top{background:radial-gradient(120% 140% at 100% 0%,#1b2a45 0%,#0d1626 55%,#0a111e 100%);color:#f4efe2;padding-top:calc(26px + env(safe-area-inset-top,0px));border-bottom:1px solid rgba(217,188,114,.35)}
+.brand{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.mark{display:flex;align-items:center;gap:14px}
+.crest{width:46px;height:46px;flex:none}
+.brand h1{font-size:clamp(28px,3.6vw,40px);color:#fbf7ec}
+.brand small{display:block;color:#c8c0a8;font-size:13.5px;margin-top:4px;letter-spacing:.01em}
+.school{display:flex;gap:8px;flex-wrap:wrap}
+.school input{background:rgba(255,255,255,.06);border:1px solid rgba(217,188,114,.35);color:#fbf7ec;border-radius:999px;padding:9px 16px;font:500 14px Manrope,sans-serif;width:16em}
+.school input.sy{width:8.5em}
+.school input::placeholder{color:#a9a28d}
+.school input:focus{outline:none;border-color:#d9bc72;box-shadow:0 0 0 3px rgba(217,188,114,.22)}
+nav.tabs{display:flex;gap:26px;margin-top:22px;overflow-x:auto}
+nav.tabs a{flex:none;color:#bdb6a2;text-decoration:none;padding:12px 0 14px;font-weight:600;font-size:14.5px;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav.tabs a:hover{color:#fbf7ec}
+nav.tabs a[aria-current=page]{color:#fbf7ec;border-bottom-color:#d9bc72}
+main{padding-block:32px 64px}
+.notice{background:var(--soft);border:1px solid var(--line);padding:11px 16px;border-radius:12px;font-size:13.5px;margin-bottom:22px;color:var(--mute)}
+.notice::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:10px;vertical-align:1px}
+.finding{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:flex-end;margin-bottom:22px}
+.finding h2{font-size:clamp(30px,3.8vw,44px);max-width:20em}
+.finding p{margin:8px 0 0;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:26px}
+.fig{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--panel);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.fig::after{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.fig b{display:block;font:600 clamp(32px,3.2vw,40px)/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;margin-bottom:6px}
+.fig span{font-size:13px;color:var(--mute)}
+.dash{display:grid;gap:24px}
+@media(min-width:980px){.dash{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:22px;box-shadow:var(--shadow)}
+.panel h3{font-size:24px;margin-bottom:4px}
+.panel .sub{color:var(--mute);font-size:13.5px;margin:0 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.grid{border-collapse:separate;border-spacing:0 6px}
+.grid th{font-size:12.5px;color:var(--mute);font-weight:600;text-align:center;padding:4px;white-space:nowrap}
+.grid th:first-child,.grid td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1}
+.grid td{padding:0 3px;text-align:center}
+.grid td:first-child{padding-right:14px;min-width:11em}
+.grid tr.row{cursor:pointer}
+.grid tr.row:hover td:first-child b{color:var(--gold2)}
+.grid td:first-child b{font-weight:700;transition:color .2s}
+.grid td:first-child small{display:block;color:var(--mute);font-size:12.5px}
+.cell{display:block;border-radius:10px;padding:10px 4px;font-weight:700;font-size:13.5px;min-width:3.8em;font-variant-numeric:tabular-nums;transition:transform .15s}
+.grid tr.row:hover .cell{transform:translateY(-1px)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.miss{list-style:none;margin:0;padding:0}
+.miss li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.miss li:first-child{border-top:0}
+.miss .bar{grid-column:1/-1;height:5px;background:var(--na);border-radius:4px;overflow:hidden}
+.miss .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),color-mix(in srgb,var(--red) 60%,var(--gold)));border-radius:4px}
+.miss em{font-style:normal;color:var(--mute);font-size:12.5px;white-space:nowrap}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px;margin-top:14px}
+.stages div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stages b{font:600 30px/1 "Cormorant Garamond",Georgia,serif}
+.stages span{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}
+.btn{font:600 14px Manrope,sans-serif;letter-spacing:.01em;border-radius:999px;padding:11px 22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,box-shadow .2s,transform .15s,background .2s}
+.btn:hover{border-color:var(--gold);box-shadow:0 6px 18px -10px rgba(13,22,38,.35)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:linear-gradient(135deg,#d9bc72 0%,#b8964a 55%,#9c7b36 100%);border-color:#a8873e;color:#1b1406;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -10px rgba(156,123,54,.8)}
+.btn.pri:hover{filter:brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 26px -12px rgba(156,123,54,.9)}
+.btn.warn{color:var(--red);border-color:color-mix(in srgb,var(--red) 35%,var(--line))}
+.btn.warn:hover{background:color-mix(in srgb,var(--red) 7%,var(--panel));border-color:var(--red)}
+.btn.small{padding:7px 14px;min-height:36px;font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.toolbar .grow{flex:1 1 14em}
+input,select,textarea{font:500 16px Manrope,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:hover,select:hover{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
+.btn:focus-visible,.seg button:focus-visible,.ctabs button:focus-visible,nav.tabs a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label{font-size:12.5px;font-weight:700;color:var(--mute);display:block;margin-bottom:6px;letter-spacing:.01em}
+.form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));align-items:end}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(18em,1fr))}
+.card{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--panel);cursor:pointer;display:grid;gap:10px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gold) 60%,var(--line));box-shadow:0 2px 4px rgba(13,22,38,.05),0 18px 36px -16px rgba(13,22,38,.22)}
+.card h3{font-size:23px}
+.card .meta{font-size:13px;color:var(--mute)}
+.meter{height:6px;border-radius:6px;background:var(--na);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line);white-space:nowrap;color:var(--mute)}
+.chip.r{background:color-mix(in srgb,var(--red) 9%,transparent);border-color:color-mix(in srgb,var(--red) 25%,transparent);color:var(--red)}
+.chip.g{background:color-mix(in srgb,var(--green) 9%,transparent);border-color:color-mix(in srgb,var(--green) 25%,transparent);color:var(--green)}
+.chip.b{background:color-mix(in srgb,var(--gold) 12%,transparent);border-color:color-mix(in srgb,var(--gold) 40%,transparent);color:var(--gold2)}
+.tag{font:700 11px Manrope,sans-serif;padding:3px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);color:var(--gold2);vertical-align:4px;letter-spacing:.02em}
+.empty{text-align:center;padding:64px 20px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(80% 120% at 50% 0%,color-mix(in srgb,var(--gold) 9%,var(--panel)),var(--panel));box-shadow:var(--shadow)}
+.empty h2{font-size:clamp(30px,3.4vw,40px);margin-bottom:10px}
+.empty p{color:var(--mute);max-width:34em;margin:0 auto 22px}
+.dhead{display:grid;gap:18px;margin-bottom:20px}
+@media(min-width:860px){.dhead{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.dhead h2{font-size:clamp(32px,3.8vw,46px)}
+.gaps{border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:var(--panel);box-shadow:var(--shadow);border-top:3px solid var(--red)}
+.gaps h3{font-size:22px;color:var(--red);margin-bottom:8px}
+.gaps ul{margin:0;padding-left:18px;font-size:14px;max-height:16em;overflow:auto}
+.gaps li{margin:5px 0}
+.gaps li::marker{color:var(--red)}
+.ctabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-bottom:14px}
+.ctabs button{flex:none;font:600 13.5px Manrope,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 16px;white-space:nowrap;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.ctabs button:hover{border-color:var(--gold)}
+.ctabs button[aria-pressed=true]{background:var(--navy);color:#fbf7ec;border-color:var(--navy);box-shadow:0 8px 18px -10px rgba(13,22,38,.6)}
+:root[data-theme=dark] .ctabs button[aria-pressed=true]{background:#e2c779;color:#0d1626;border-color:#e2c779}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ctabs button[aria-pressed=true]{background:#e2c779;color:#0d1626;border-color:#e2c779}}
+.ctabs button small{font-size:11.5px;margin-left:8px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:inherit}
+.item{display:grid;gap:10px 18px;padding:16px 4px 16px 16px;border-top:1px solid var(--line);position:relative}
+.item::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:3px;background:var(--na)}
+@media(min-width:860px){.item{grid-template-columns:minmax(0,1fr) auto}.item .note{grid-column:1/-1}}
+.item b{font-size:15px;font-weight:700}
+.item p{margin:3px 0 0;color:var(--mute);font-size:13.5px}
+.item.s-n::before{background:var(--red)}
+.item.s-p::before{background:var(--amber)}
+.item.s-c::before{background:var(--green)}
+.item.s-na::before{background:var(--mute)}
+.seg{display:inline-flex;gap:3px;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;align-self:start;flex-wrap:wrap}
+.seg button{font:700 13px Manrope,sans-serif;border:0;background:transparent;color:var(--mute);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.seg button:hover{color:var(--ink);background:var(--panel)}
+.seg button[aria-pressed=true]{color:#fff;box-shadow:0 6px 14px -8px rgba(13,22,38,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+.seg button[aria-pressed=true][data-v=c]{background:linear-gradient(135deg,#2a8a6b,#1d6f55)}
+.seg button[aria-pressed=true][data-v=p]{background:linear-gradient(135deg,#c48d33,#a87420)}
+.seg button[aria-pressed=true][data-v=n]{background:linear-gradient(135deg,#b8394b,#9e2a3a)}
+.seg button[aria-pressed=true][data-v=na]{background:linear-gradient(135deg,#6e7484,#545a69)}
+.note{font-size:14px;padding:9px 14px;background:transparent;border-style:dashed}
+.note:focus{border-style:solid;background:var(--panel)}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:14px;margin:12px 0}
+.box ul{margin:8px 0 0;padding-left:18px}
+.box li{margin:3px 0}
+.kpi td,.kpi th,.ref td,.ref th{border-top:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:middle;font-size:14px}
+.kpi th,.ref th{font-size:12px;color:var(--mute);font-weight:700;border-top:0}
+.kpi input{max-width:8em;padding:8px 12px;border-radius:10px}
+.ok{color:var(--green);font-weight:700;white-space:nowrap}.bad{color:var(--red);font-weight:700;white-space:nowrap}
+.confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:color-mix(in srgb,var(--red) 6%,var(--panel));border:1px solid color-mix(in srgb,var(--red) 30%,var(--line));border-radius:16px;padding:12px 16px;margin-top:12px;font-size:14px}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#fbf7ec;border:1px solid rgba(217,188,114,.45);padding:12px 20px;border-radius:999px;font-size:14px;max-width:90vw;box-shadow:0 18px 40px -16px rgba(13,22,38,.6)}
+.sec{margin-top:28px}
+.sec h3{font-size:24px;margin-bottom:8px}
+a{color:var(--gold2)}
+.hero{position:relative;overflow:hidden;display:grid;gap:26px 36px;align-items:center;background:radial-gradient(90% 120% at 100% 0%,#24375a 0%,#121e34 45%,#0b1322 100%);color:#f4efe2;border:1px solid rgba(217,188,114,.32);border-radius:28px;padding:clamp(22px,3.4vw,44px);margin-bottom:26px;box-shadow:0 30px 60px -30px rgba(13,22,38,.55)}
+.hero>*{position:relative}
+@media(prefers-reduced-motion:no-preference){
+.enter>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.enter>*:nth-child(2){animation-delay:.07s}
+.enter>*:nth-child(3){animation-delay:.14s}
+.enter>*:nth-child(n+4){animation-delay:.2s}
+.enter .arc{animation:draw 1.2s cubic-bezier(.2,.7,.2,1) both .2s}
+.enter .track i,.enter .distbar i,.enter .miss .bar i,.enter .meter i,.enter .stagebar i{animation:grow .9s cubic-bezier(.2,.7,.2,1) both .25s;transform-origin:left center}
+.enter .cell{animation:fade .6s ease both .2s}
+#toast:not([hidden]){animation:toast .35s cubic-bezier(.2,.7,.2,1) both}
+.cards .card,.fc,.panel,.btn,.seg button,.ctabs button{will-change:auto}
+}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:var(--c)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes toast{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:600px){.hero{border-radius:22px;padding:22px 18px}.hero h2{font-size:32px}.hfig b{font-size:32px}.ring{width:200px}.hero .toolbar .btn{flex:1 1 auto;justify-content:center}.dhead h2{font-size:32px}.finding h2{font-size:30px}.item{padding-left:14px}.seg{width:100%;justify-content:space-between}.seg button{flex:1 1 auto}}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.hero-sy{margin:0 0 10px;color:#d9bc72;font-weight:600;font-size:14px}
+.hero h2{color:#fbf7ec;font-size:clamp(34px,4.6vw,56px);max-width:13em}
+.hero-sub{color:#c8c0a8;margin:12px 0 0;max-width:36em}
+.distbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.07);margin:26px 0 12px;gap:2px}
+.distbar i{display:block;height:100%}
+.dlegend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#cfc7b1}
+.dlegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.dlegend b{color:#fbf7ec;font-weight:700;margin-left:6px;font-variant-numeric:tabular-nums}
+.hero-r{display:grid;place-items:center}
+.ring{width:min(250px,70vw);height:auto;display:block}
+.ring .rv{font:600 44px "Cormorant Garamond",Georgia,serif;fill:#fbf7ec}
+.ring .rl{font:700 10px Manrope,sans-serif;fill:#bdb6a2;letter-spacing:.12em}
+.hfigs{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;padding-top:6px;border-top:1px solid rgba(217,188,114,.18)}
+.hfig{padding:16px 4px 2px}
+.hfig b{font:600 40px/1 "Cormorant Garamond",Georgia,serif;color:#fbf7ec;display:block;margin-bottom:6px;white-space:nowrap}
+.hfig b small{font-size:22px;color:#a9a28d;margin-left:2px}
+.hfig span{font-size:13px;color:#bdb6a2}
+.btn.ghost{background:transparent;color:#fbf7ec;border-color:rgba(217,188,114,.5);text-decoration:none}
+.btn.ghost:hover{background:rgba(217,188,114,.1);border-color:#d9bc72}
+.side{display:grid;gap:24px;align-content:start}
+.ph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.who{display:flex;align-items:center;gap:12px}
+.who>span:not(.av){display:block}
+.who small{display:block;color:var(--mute);font-size:12.5px;font-weight:500}
+.av{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;background:linear-gradient(135deg,#1f3152,#0d1626);color:#ecd48e;font:700 12.5px Manrope,sans-serif;letter-spacing:.04em;border:1px solid rgba(217,188,114,.6);flex:none;box-shadow:0 4px 10px -6px rgba(13,22,38,.6)}
+.cell.total{box-shadow:inset 0 0 0 1.5px currentColor}
+.gapn{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;font-weight:700;font-size:13px;color:var(--mute);background:var(--soft)}
+.gapn.on{color:#fff;background:linear-gradient(135deg,#c2475a,#9e2a3a)}
+.catbars .cb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.catbars .cb:first-child{border-top:0;padding-top:2px}
+.catbars b{font-variant-numeric:tabular-nums}
+.track{grid-column:1/-1;height:6px;border-radius:6px;background:var(--na);overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px}
+ol.miss{counter-reset:m}
+ol.miss li{counter-increment:m;grid-template-columns:auto minmax(0,1fr) auto}
+ol.miss li::before{content:counter(m);font:600 20px/1 "Cormorant Garamond",Georgia,serif;color:var(--gold2);width:1.2em}
+ol.miss li em{display:block}
+ol.miss li b{font-variant-numeric:tabular-nums}
+ol.miss .bar{grid-column:2/-1}
+.focus{display:grid;gap:10px}
+.fc{border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;display:grid;gap:10px 18px;align-items:center;background:var(--panel);transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s}
+@media(min-width:720px){.fc{grid-template-columns:minmax(11em,15em) minmax(0,1fr) auto}}
+.fc:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gold) 60%,var(--line));box-shadow:0 16px 32px -18px rgba(13,22,38,.3)}
+.fc .who strong{margin-left:auto;font:600 28px/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap}
+.fc ul{list-style:none;margin:0;padding:0;font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px}
+.fc li{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.fc li.more{color:var(--mute)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none}
+.dhead .av{width:52px;height:52px;font-size:16px}
+.card .meta{display:block;margin-top:3px}
+.fc .go{font-size:13px;font-weight:700;color:var(--gold2);white-space:nowrap}
+@media(min-width:720px){.fc .who strong{display:none}.fc .go::before{content:attr(data-p);font:600 26px/1 "Cormorant Garamond",Georgia,serif;margin-right:14px;color:var(--pc)}}
+.stagebar{display:flex;gap:3px;height:14px;border-radius:999px;overflow:hidden;background:var(--na);margin:6px 0 14px}
+.stagebar i{display:block;height:100%}
+.stagelist div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.stagelist div:first-child{border-top:0}
+.stagelist i{width:10px;height:10px;border-radius:3px}
+.stagelist small{display:block;color:var(--mute);font-size:12.5px}
+.stagelist b{font:600 26px/1 "Cormorant Garamond",Georgia,serif}
+.subt{border-collapse:separate;border-spacing:0 6px}
+.subt th{font-size:12.5px;color:var(--mute);font-weight:600;text-align:center;padding:4px 6px 8px;vertical-align:bottom;min-width:8em}
+.subt th:first-child,.subt td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1;min-width:11em}
+.subt th .sh{display:block;color:var(--ink);font-weight:700;font-size:13px;line-height:1.25}
+.subt th small{display:block;font-size:11.5px;margin-top:3px}
+.subt td{text-align:center;padding:0 4px}
+.mini{margin-top:7px;font:700 11.5px Manrope,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--gold2);border-radius:999px;padding:4px 10px;cursor:pointer;transition:border-color .2s}
+.mini:hover{border-color:var(--gold)}
+.sc{width:46px;height:40px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;font:700 16px Manrope,sans-serif;cursor:pointer;color:#fff;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
+.sc:hover{border-color:var(--gold);transform:translateY(-1px)}
+.sc.on{background:linear-gradient(135deg,#2a8a6b,#1d6f55);border:0;box-shadow:0 6px 14px -8px rgba(29,111,85,.8)}
+.sc.late{background:linear-gradient(135deg,#c48d33,#a87420);border:0;box-shadow:0 6px 14px -8px rgba(168,116,32,.8)}
+.sc.no{background:linear-gradient(135deg,#b8394b,#9e2a3a);border:0;box-shadow:0 6px 14px -8px rgba(158,42,58,.8)}
+.subt th.cur{background:color-mix(in srgb,var(--gold) 13%,transparent);border-radius:12px 12px 0 0}
+.subt td.cur{background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.subt th.cur .sh{color:var(--gold2)}
+.subt th{min-width:4.2em}
+.subt th:last-child,.subt td:last-child{padding-left:12px}
+.sc.fut{opacity:.35;border-style:dotted}
+.seg button[aria-pressed=true]:not([data-v]){background:var(--navy);color:#fbf7ec}
+:root[data-theme=dark] .seg button[aria-pressed=true]:not([data-v]){background:#e2c779;color:#0d1626}
+.sc.due{border-color:color-mix(in srgb,var(--red) 55%,var(--line));background:color-mix(in srgb,var(--red) 6%,transparent)}
+.lg.due{border-color:color-mix(in srgb,var(--red) 55%,var(--line));background:color-mix(in srgb,var(--red) 8%,transparent)}
+.subpick{margin-top:-4px}
+.srow{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:10px}
+.srow p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.srow p.tl{margin:4px 0 -4px;font-weight:700;font-size:12px;color:var(--mute)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.pc{display:grid;gap:1px;min-width:56px;padding:6px 9px;border-radius:11px;border:1.5px dashed var(--line);background:transparent;font:700 12.5px Manrope,sans-serif;color:var(--ink);cursor:pointer;text-align:center;line-height:1.2;transition:transform .15s,border-color .2s}
+.pc small{font-weight:500;font-size:10.5px;color:var(--mute);min-height:1.2em}
+.pc:hover{transform:translateY(-1px);border-color:var(--gold)}
+.pc.on,.pc.late,.pc.no{border:0;color:#fff}.pc.on small,.pc.late small,.pc.no small{color:rgba(255,255,255,.85)}
+.pc.on{background:linear-gradient(135deg,#2a8a6b,#1d6f55)}.pc.late{background:linear-gradient(135deg,#c48d33,#a87420)}.pc.no{background:linear-gradient(135deg,#b8394b,#9e2a3a)}
+.pc.due{border-color:color-mix(in srgb,var(--red) 55%,var(--line));background:color-mix(in srgb,var(--red) 6%,transparent)}
+.pc.due small{color:var(--red)}
+.pc.fut{opacity:.4;border-style:dotted}
+.pc.cur{box-shadow:0 0 0 2px var(--gold)}
+.lg{display:inline-block;width:14px;height:14px;border-radius:5px;border:1.5px dashed var(--line);vertical-align:-2px;margin-right:6px}
+.lg.on{background:#1d6f55;border:0}.lg.late{background:#a87420;border:0}.lg.no{background:#9e2a3a;border:0}
+.pnav{display:flex;gap:6px}
+.pdate{width:auto}
+.ring-s{position:relative;width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--na) 0);display:grid;place-items:center;flex:none}
+.ring-s::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--bg)}
+.ring-s b{position:relative;font:600 26px/1 "Cormorant Garamond",Georgia,serif}
+.fh{font:700 13.5px Manrope,sans-serif;color:var(--ink);margin:22px 0 4px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fh span{font-weight:500;color:var(--mute)}
+.seg button[aria-pressed=true][data-v=on]{background:linear-gradient(135deg,#2a8a6b,#1d6f55)}
+.seg button[aria-pressed=true][data-v=late]{background:linear-gradient(135deg,#c48d33,#a87420)}
+.seg button[aria-pressed=true][data-v=no]{background:linear-gradient(135deg,#b8394b,#9e2a3a)}
+.missn{grid-column:1/-1;font-size:12.5px;color:var(--red)}
+em.muted{font-style:normal;color:var(--mute);font-size:12px;margin-left:4px}
+small.db{display:block;color:var(--mute);font-size:12.5px;font-weight:500}
+details.panel summary{cursor:pointer;list-style:none;font:600 22px "Cormorant Garamond",Georgia,serif;display:flex;justify-content:space-between;align-items:center}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel summary::after{content:"+";font:500 22px Manrope,sans-serif;color:var(--gold2)}
+details.panel[open] summary::after{content:"−"}
+details.panel[open] summary{margin-bottom:8px}
+/* glass + motion layer */
+body{background:radial-gradient(55% 45% at 0% 8%,color-mix(in srgb,var(--gold) 11%,transparent),transparent 70%),radial-gradient(45% 40% at 100% 35%,color-mix(in srgb,#3c5fa8 9%,transparent),transparent 70%),radial-gradient(50% 40% at 30% 100%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+.panel,.fig,.card,.fc,.gaps,.stages div,.notice{background:color-mix(in srgb,var(--panel) 74%,transparent);border-color:color-mix(in srgb,var(--line) 85%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),var(--shadow)}
+.grid th:first-child,.grid td:first-child,.subt th:first-child,.subt td:first-child{background:color-mix(in srgb,var(--panel) 92%,transparent)}
+.ctabs{position:relative;display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;gap:4px;padding:5px;margin-bottom:16px;border-radius:26px;background:color-mix(in srgb,var(--panel) 55%,transparent);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 60%,transparent),0 10px 30px -18px rgba(13,22,38,.35);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);overflow-x:auto;scrollbar-width:none}
+.ctabs::-webkit-scrollbar{display:none}
+.ctabs button,.ctabs button[aria-pressed=true]{position:relative;z-index:1;flex:none;border:0;background:transparent;box-shadow:none;color:var(--ink);padding:10px 16px;border-radius:999px;font:600 14px Manrope,sans-serif;display:inline-flex;align-items:center;gap:8px;transition:color .35s ease,background .25s ease,transform .15s ease}
+.ctabs button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.ctabs button:active{transform:scale(.96)}
+.ctabs button[aria-pressed=true]{color:#fbf7ec}
+.ctabs button[aria-pressed=true]:hover{background:transparent}
+.ctabs .ind{position:absolute;left:0;top:0;z-index:0;border-radius:999px;background:linear-gradient(135deg,#24375a,#0d1626);box-shadow:0 10px 22px -10px rgba(13,22,38,.75),inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(217,188,114,.28);pointer-events:none}
+.ctabs .ind.anim{transition:transform .5s cubic-bezier(.3,1.2,.45,1),width .5s cubic-bezier(.3,1.2,.45,1),height .3s ease}
+:root[data-theme=dark] .ctabs .ind{background:linear-gradient(135deg,#f0d998,#c9a654)}
+:root[data-theme=dark] .ctabs button[aria-pressed=true]{color:#0d1626}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ctabs .ind{background:linear-gradient(135deg,#f0d998,#c9a654)}:root:not([data-theme=light]) .ctabs button[aria-pressed=true]{color:#0d1626}}
+.ctabs button small,.ctabs button small.ok,.ctabs button small.bad{margin:0;font:700 12px Manrope,sans-serif;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--mute);font-variant-numeric:tabular-nums;transition:background .35s,color .35s}
+.ctabs button small.bad{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+.ctabs button small.ok{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
+.ctabs button[aria-pressed=true] small{background:rgba(255,255,255,.14);color:#fbf7ec}
+.ctabs button[aria-pressed=true] small.bad{background:rgba(240,112,127,.28);color:#ffe1e5}
+.ctabs button[aria-pressed=true] small.ok{background:rgba(76,195,154,.28);color:#d9fff0}
+nav.tabs{position:relative}
+nav.tabs a,nav.tabs a[aria-current=page]{border-bottom-color:transparent}
+.navind{position:absolute;left:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#f0d998,#c9a654);box-shadow:0 0 12px rgba(217,188,114,.6);transition:transform .45s cubic-bezier(.3,1.3,.45,1),width .45s cubic-bezier(.3,1.3,.45,1),opacity .2s;pointer-events:none}
+.btn{position:relative;overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .2s cubic-bezier(.2,.7,.2,1),background .25s,filter .25s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn:not(.pri):not(.ghost){background:color-mix(in srgb,var(--panel) 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.5) 50%,transparent 75%);transform:translateX(-130%);transition:transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.btn.pri:hover::after{transform:translateX(130%)}
+.btn.ghost{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(255,255,255,.06)}
+.seg{background:color-mix(in srgb,var(--soft) 65%,transparent);-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent)}
+.seg button{transition:background .3s ease,color .3s ease,box-shadow .3s ease,transform .15s ease}
+.seg button:active{transform:scale(.94)}
+.mini{transition:border-color .2s,transform .15s,background .2s}
+.mini:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--gold) 10%,var(--panel))}
+.mini:active{transform:scale(.95)}
+.sc:active,.pc:active{transform:scale(.92)}
+.card,.fc{transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.card:active,.fc:active{transform:scale(.99)}
+.grid tr.row td{transition:background .2s}
+.grid tr.row:hover td{background:color-mix(in srgb,var(--gold) 5%,transparent)}
+.school input{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#toast{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(13,22,38,.85)}
+@media(prefers-reduced-motion:no-preference){
+.pop{animation:pop .42s cubic-bezier(.3,1.5,.5,1)}
+.swap{animation:swap .42s cubic-bezier(.2,.7,.2,1) both}
+.enter .ctabs button small{animation:fade .5s ease both .2s}
+}
+@keyframes pop{0%{transform:scale(.8)}55%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.replay{display:grid;gap:24px;align-items:start}
+@media(min-width:1000px){.replay{grid-template-columns:minmax(0,.85fr) minmax(0,2fr)}}
+.replist{display:grid;gap:8px;margin-top:10px}
+.repbtn{display:grid;gap:3px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 60%,transparent);color:var(--ink);cursor:pointer;font:500 13px Manrope,sans-serif;transition:transform .2s cubic-bezier(.2,.7,.2,1),border-color .25s,background .3s,color .3s,box-shadow .3s}
+.repbtn b{font-size:14.5px}
+.repbtn span{color:var(--mute);font-size:12.5px;line-height:1.35}
+.repbtn:hover{transform:translateY(-1px);border-color:var(--gold)}
+.repbtn:active{transform:scale(.98)}
+.repbtn[aria-pressed=true]{background:linear-gradient(135deg,#24375a,#0d1626);border-color:#0d1626;color:#fbf7ec;box-shadow:0 12px 26px -14px rgba(13,22,38,.8),inset 0 0 0 1px rgba(217,188,114,.3)}
+.repbtn[aria-pressed=true] span{color:#c8c0a8}
+.repopt{margin-top:16px;display:grid;gap:6px}
+.repopt select{width:100%}
+.paperwrap{overflow-x:auto;padding:6px 2px 18px;border-radius:20px}
+.paper{background:#fff;color:#111;font:12px/1.45 Arial,sans-serif;padding:44px 42px;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 50px -24px rgba(13,22,38,.45);min-width:620px;margin:0 auto;max-width:860px}
+.paper.land{max-width:none;min-width:900px}
+.paper .rh p{margin:0;text-align:center;font-size:12px}
+.paper .rh .b{font-weight:700}
+.paper .rtt{font:700 17px Arial,sans-serif;text-align:center;margin:16px 0 2px;letter-spacing:0;color:#111}
+.paper .rs{text-align:center;margin:0 0 12px;color:#333}
+.paper .rg{font:700 13px Arial,sans-serif;margin:16px 0 6px;color:#111;letter-spacing:0}
+.paper p{margin:6px 0}
+.paper .rtab{border-collapse:collapse;width:100%;margin:6px 0}
+.paper .rtab th,.paper .rtab td{border:1px solid #555;padding:4px 6px;font-size:11px;vertical-align:top;text-align:left;background:#fff;position:static}
+.paper .rtab th{background:#e8ecf3;font-weight:700;color:#111}
+.paper .rtab .c{text-align:center}
+.paper .rtab .lab{background:#f2f2f2;font-weight:700;width:18%}
+.paper .note{font-size:10px;color:#444}
+.paper .sig{width:100%;margin-top:26px;border-collapse:collapse}
+.paper .sig td{border:0;vertical-align:top;font-size:12px;padding:0 10px;background:none}
+.paper .rd{font-size:10px;color:#777;margin-top:10px}
+.paper .lh{width:100%;border-collapse:collapse}
+.paper .lh td{border:0;vertical-align:middle;padding:0;background:none}
+.paper .lh .lg{width:15%;text-align:center}
+.paper .lh img{width:76px;height:76px;object-fit:contain}
+.logos{display:grid;gap:10px;margin-top:6px}
+.logo-slot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 60%,transparent)}
+.lprev{width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:repeating-conic-gradient(color-mix(in srgb,var(--ink) 6%,transparent) 0 25%,transparent 0 50%) 0 0/12px 12px;border:1px dashed var(--line);overflow:hidden}
+.lprev img{width:100%;height:100%;object-fit:contain}
+.lprev em{font-style:normal;font-size:11px;color:var(--mute)}
+.lmeta b{display:block;font-size:14px}
+.lmeta small{display:block;color:var(--mute);font-size:12px;margin-bottom:6px}
+.lbtns{display:flex;gap:6px;flex-wrap:wrap}
+.lbtns label.btn{margin:0;font-weight:600;color:var(--ink);cursor:pointer;font-size:13px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.lbtns:focus-within label.btn{outline:2px solid var(--gold);outline-offset:2px}
+.paper .rh .ol{font-family:'Old English Text MT','UnifrakturMaguntia',serif;font-size:16px}
+.paper .rh .big{font-size:24px;margin:2px 0 4px}
+.paper .rh .cap{font-weight:700;font-size:12px}
+.paper .rh .sm{font-size:11.5px;font-weight:400}
+.paper .rh .sch{font-weight:700;font-size:15px;margin-top:5px}
+.paper .rule{border-bottom:2.5px solid #0b2a66;margin:8px 0 0;font-size:2px;line-height:2px}
+.paper .rule.thin{border-bottom-width:1px;margin-top:22px}
+.paper .foot{text-align:center;font-size:11px;color:#333;margin:4px 0 0}
+.paper .rd{text-align:center;font-size:9.5px;color:#888}
+.kpi .hide-s{display:none}.cell{min-width:3.1em;padding:9px 2px}.panel{padding:16px;border-radius:16px}nav.tabs{gap:18px}.seg button{padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* mobile layer */
+.bnav,.mlist{display:none}
+@media(max-width:700px){
+header.top{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:16px}
+.brand{gap:12px}
+.brand h1{font-size:25px}
+.brand small{display:none}
+.crest{width:36px;height:36px}
+.mark{gap:10px}
+.school{display:grid;grid-template-columns:minmax(0,1fr) 7em;width:100%;gap:8px}
+.school input,.school input.sy{width:100%;padding:8px 12px;font-size:14px}
+nav.tabs{display:none}
+main{padding-block:18px calc(112px + env(safe-area-inset-bottom,0px))}
+.bnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;z-index:60;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;gap:2px;border-radius:24px;background:rgba(13,22,38,.84);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(217,188,114,.32);box-shadow:0 18px 40px -16px rgba(13,22,38,.7),inset 0 1px 0 rgba(255,255,255,.1)}
+.bnav a{display:grid;justify-items:center;gap:3px;padding:7px 0 6px;border-radius:18px;color:#bdb6a2;text-decoration:none;font:600 10.5px Manrope,sans-serif;transition:color .25s,background .3s,transform .15s}
+.bnav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.bnav a:active{transform:scale(.92)}
+.bnav a[aria-current]{color:#fbf7ec;background:linear-gradient(180deg,rgba(217,188,114,.22),rgba(217,188,114,.08))}
+.bnav a[aria-current] svg{color:#e8cd85;transform:translateY(-1px) scale(1.06)}
+#toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.notice{font-size:12.5px;padding:9px 12px;margin-bottom:16px}
+.finding{margin-bottom:16px}
+.finding h2{font-size:29px}
+.hero{gap:18px;padding:22px 18px;border-radius:22px}
+.hero h2{font-size:30px}
+.hero-sub{font-size:14px}
+.ring{width:150px}
+.hfigs{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.hfig{padding:12px 2px 2px}
+.hfig b{font-size:30px}
+.panel{padding:16px;border-radius:18px}
+.panel h3{font-size:21px}
+.dash,.side{gap:16px}
+.dt{display:none}
+.mlist{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 70%,transparent);cursor:pointer;transition:transform .2s,border-color .2s}
+.mrow:active{transform:scale(.985)}
+.mrow .who b{font-size:14.5px}
+.mpct{font:600 26px/1 "Cormorant Garamond",Georgia,serif;text-align:right}
+.mpct small{display:block;font:700 11px Manrope,sans-serif;margin-top:4px}
+.mbars{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.mbars i{display:grid;gap:4px;font-style:normal}
+.mbars i span{display:block;height:5px;border-radius:5px;background:var(--na);overflow:hidden}
+.mbars i span em{display:block;height:100%;border-radius:5px}
+.mbars i small{font-size:10.5px;color:var(--mute);text-align:center;font-weight:600}
+.msub{padding:12px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 70%,transparent);display:grid;gap:10px}
+.msh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.msub .pchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.msub .pc{min-width:0;padding:6px 2px}
+.ctabs{flex-wrap:nowrap;width:100%;border-radius:999px;overflow-x:auto;scroll-snap-type:x proximity}
+.ctabs button{scroll-snap-align:center;padding:9px 13px;font-size:13px}
+.seg{display:flex;flex-wrap:nowrap;width:100%;border-radius:16px}.seg button{flex:1 1 auto}
+.seg button{padding:9px 6px;font-size:12px;border-radius:12px;min-width:0;white-space:nowrap}
+.item{grid-template-columns:1fr;padding:14px 0 14px 14px}
+.dhead h2{font-size:30px}
+.dhead .av{width:44px;height:44px}
+.gaps ul{max-height:12em}
+.fc{padding:14px}
+.fc .who strong{display:inline}
+.cards{grid-template-columns:1fr}
+.card{padding:14px}
+.toolbar{gap:8px}
+.toolbar .btn.pri{flex:1 1 auto;justify-content:center}
+.replay{gap:16px}
+.paperwrap{margin:0 -6px}
+.paper{zoom:.53;padding:36px 30px}
+.paper.land{zoom:.4;min-width:820px}
+.kpi input{max-width:6em}
+.kpi td,.kpi th{padding:9px 6px}
+.repbtn{padding:11px 12px}
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){.bnav a{font-size:9.5px}.bnav a svg{width:20px;height:20px}.msub .pchips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+
+<header class="top band notranslate" translate="no">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark"><svg class="crest" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd48e"/><stop offset="1" stop-color="#a8873e"/></linearGradient></defs><path d="M24 3 42 10v13c0 11-7.6 19.2-18 22C13.6 42.2 6 34 6 23V10z" fill="none" stroke="url(#cg)" stroke-width="1.6"/><path d="M24 8.5 37.5 14v9.2c0 8.4-5.6 14.8-13.5 17.3-7.9-2.5-13.5-8.9-13.5-17.3V14z" fill="url(#cg)" opacity=".14"/><path d="M16.5 24.5l5 5 10-11" fill="none" stroke="url(#cg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>Teacher Monitoring</h1><small>School Head checklist: documents, SF, PMES, PPST, 201 File and School KPIs</small></div></div>
+      <div class="school">
+        <input id="schoolName" placeholder="School name" aria-label="School name">
+        <input id="schoolSy" class="sy" placeholder="SY" aria-label="School year">
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#dashboard" data-view="dashboard">Dashboard</a>
+      <a href="#guro" data-view="guro">Teachers</a>
+      <a href="#pasahan" data-view="pasahan">Submissions</a>
+      <a href="#reports" data-view="reports">Reports</a>
+      <a href="#kpi" data-view="kpi">School KPIs</a>
+      <a href="#gabay" data-view="gabay">Guide</a>
+    </nav>
+  </div>
+</header><nav class="bnav" aria-label="Sections"><a href="#dashboard" data-view="dashboard"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Home</span></a><a href="#guro" data-view="guro"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.6.1 4.6 1.8 5.4 4.6"/></svg><span>Teachers</span></a><a href="#pasahan" data-view="pasahan"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg><span>Tracker</span></a><a href="#reports" data-view="reports"><svg viewBox="0 0 24 24"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5M9 12.5h6M9 16h6"/></svg><span>Reports</span></a><a href="#kpi" data-view="kpi"><svg viewBox="0 0 24 24"><path d="M4 20.5h16"/><rect x="5.5" y="11" width="3" height="7" rx="1"/><rect x="10.5" y="6.5" width="3" height="11.5" rx="1"/><rect x="15.5" y="13.5" width="3" height="4.5" rx="1"/></svg><span>KPIs</span></a><a href="#gabay" data-view="gabay"><svg viewBox="0 0 24 24"><path d="M4.5 5.5c2.5-1 5-1 7.5.5v14c-2.5-1.5-5-1.5-7.5-.5zM19.5 5.5c-2.5-1-5-1-7.5.5v14c2.5-1.5 5-1.5 7.5-.5z"/></svg><span>Guide</span></a></nav>
+<main class="band notranslate" translate="no"><div class="wrap" id="app"><p>Loading data…</p></div></main>
+<div id="toast" class="notranslate" translate="no" hidden></div>
+
+<script>
+{
+const POS=['Teacher I','Teacher II','Teacher III','Teacher IV','Teacher V','Teacher VI','Teacher VII','Master Teacher I','Master Teacher II','Master Teacher III','Master Teacher IV','Master Teacher V'];
+const stageOf=p=>{const i=POS.indexOf(p);return i<3?1:i<7?2:i<9?3:4};
+const STAGE={
+1:{n:'Beginning towards Proficient',cot:'Level 2–6',f:'PPST indicators are at Proficient, but the COT rubric uses the Beginning-towards-Proficient scale. Focus: sound content and pedagogy, a safe and fair classroom, and use of assessment data.'},
+2:{n:'Proficient',cot:'Level 3–7',f:'Consistently effective teaching, adapting to diverse learners, using data, and collaborating with colleagues.'},
+3:{n:'Highly Proficient',cot:'Level 4–8',f:'Models effective teaching, mentors and coaches colleagues, and leads LAC. Use the x.x.3 version of the indicators.'},
+4:{n:'Distinguished',cot:'Level 5–9',f:'Leads instructional improvement in the school or division, policy, research and innovation. Use the x.x.4 version of the indicators.'}};
+
+const CATS=[
+{id:'a',name:'Teaching Documents',short:'Docs',items:[
+['DLL / DLP','Complete for each day; has objectives, content, procedures and assessment; aligned with the curriculum guide; submitted on time.'],
+['Budget of Work (BOW)','DLL is aligned with the BOW; covers all competencies each term.'],
+['Course Syllabus / Learning Plan (SHS)','Available and aligned with the curriculum guide.'],
+['Teacher\'s Program and Class Program','Correct time and minutes; signed by the School Head; posted in the classroom.'],
+['Test Materials and TOS','Has a TOS; test matches the TOS and competencies; has answer key and item analysis.'],
+['Learning Materials / Worksheets','Appropriate to grade level, accurate content, enough for all learners.'],
+['Instructional Materials and ICT','Uses visual aids, slides or other materials suited to the lesson.'],
+['Remedial / Intervention Plan','Learners in need are listed; has a schedule and evidence of implementation.']]},
+{id:'b',name:'Class Records and School Forms',short:'SF',items:[
+['Class Record / Grading Sheet','Correct computation and weights; complete scores; up to date.'],
+['SF1 – School Register','LRN, name, sex and birth date complete and correct.'],
+['SF2 – Daily Attendance','Filled in daily; monthly totals correct; signed.'],
+['SF3 – Books Issued and Returned','Book records up to date.'],
+['SF4 – Monthly Learner Movement','Enrollment, transfers and dropouts match SF1 and SF2.'],
+['SF5 – Promotion and Proficiency','Correct promoted/retained counts; matches the class record.'],
+['SF6 – Summarized Promotion','Matches SF5 and LIS.'],
+['SF8 – Health and Nutrition','Has BMI and nutritional status; follow-up on wasted learners.'],
+['SF9 Report Card and SF10','Correct grades and attendance; distributed; SF10 complete.'],
+['Reading Profile (Phil-IRI / CRLA)','Has pre- and post-test; non-readers listed; reading intervention in place.'],
+['Anecdotal Records / Referrals','Cases recorded; confidential; referred when needed.'],
+['Parent-Teacher Conference Records','Has attendance and minutes.']]},
+{id:'c',name:'PMES and Classroom Observation',short:'PMES',items:[
+['e-SAT (Self-Assessment Tool)','Accomplished at the start of the SY and used for the IDP.'],
+['IPCRF – Performance Planning','Objectives for the SY agreed upon; signed.'],
+['Classroom Observation (COT) – one only','One full-period rated observation in Term 2 or Term 3; scheduled with the teacher; with a pre-observation conference; COT rubric for the correct career stage.'],
+['Post-Observation Conference','Rating, strengths and areas for improvement explained; signed.'],
+['Walkthroughs / Coaching (not rated)','Short (10–15 min) and developmental; no minimum number.'],
+['MOVs for NCOIs (4.2, 5.5, 6.2, 7.3, 7.4)','From regular work; one MOV may support more than one NCOI; no reprinting or binding.'],
+['Strand 3.5 (if no IP learners)','Based on lesson plan annotations of culturally appropriate strategies.'],
+['IPCRF – Final Rating','COT score correctly transmuted to the PMES 5-point scale; signed.'],
+['Individual Development Plan (IDP)','Based on the e-SAT, COT and IPCRF; with specific PD.'],
+['LAC / Professional Development','Evidence from regular records.']]},
+{id:'d',name:'PPST Indicators (PMES)',short:'PPST',items:[
+['1.1 Content knowledge · COI','1.1.2 Apply knowledge of content within and across curriculum teaching areas.'],
+['1.6 Mother Tongue, Filipino and English · COI','1.6.2 Display proficient use of Mother Tongue, Filipino and English to facilitate teaching and learning.'],
+['2.1 Learner safety and security · COI','2.1.2 Establish safe and secure learning environments through consistent implementation of policies, guidelines and procedures.'],
+['2.2 Fair learning environment · COI','2.2.2 Maintain learning environments that promote fairness, respect and care to encourage learning.'],
+['3.2 Learners\' backgrounds · COI*','3.2.2 Establish a learner-centered culture using teaching strategies that respond to learners\' linguistic, cultural, socio-economic and religious backgrounds.'],
+['3.5 Learners from indigenous groups · COI*','3.5.2 Adapt and use culturally appropriate teaching strategies to address the needs of learners from indigenous groups.'],
+['5.3 Feedback to improve learning · COI','5.3.2 Use strategies for providing timely, accurate and constructive feedback to improve learner performance.'],
+['4.2 Learning outcomes · NCOI','4.2.2 Set achievable and appropriate learning outcomes aligned with learning competencies. MOV: DLL with clear objectives.'],
+['5.5 Use of assessment data · NCOI','5.5.2 Utilize assessment data to inform the modification of teaching and learning practices. MOV: item analysis, MPS, intervention.'],
+['6.2 Parents and community · NCOI','6.2.2 Build relationships with parents/guardians and the wider school community. MOV: parent conferences, communication.'],
+['7.3 Professional links · NCOI','7.3.2 Participate in professional networks to share knowledge and enhance practice. MOV: LAC attendance and output.'],
+['7.4 Professional reflection · NCOI','7.4.2 Develop a personal improvement plan based on reflection of one\'s practice. MOV: reflection notes, IDP.']]},
+{id:'e',name:'Classroom and Professional Conduct',short:'Class',items:[
+['Classroom cleanliness and order','Orderly, clean, safe; has routines and rules.'],
+['Seating plan, officers, bulletin boards','Available and up to date.'],
+['Child protection and discipline','Child Protection Policy implemented; positive discipline.'],
+['DTR (Form 48) and attendance','Filled in daily; no excessive tardiness or absences.'],
+['Punctuality and time on task','Follows the class program.'],
+['Flag ceremony, meetings, activities','Attends.'],
+['Ancillary / designated duties','Fulfilled; with reports.'],
+['Submits reports on time','Meets deadlines.'],
+['Professional conduct and uniform','Follows the Code of Conduct and Code of Ethics.'],
+['Parent and community engagement','Brigada Eskwela, communication with parents.']]},
+{id:'f',name:'201 File',short:'201',items:[
+['Personal Data Sheet (CSC Form 212)','Updated and signed.'],
+['Appointment (CSC Form 33-B), NOSA/NOSI','Complete and signed.'],
+['Oath of Office and Assumption to Duty','Copy on file; correct date.'],
+['PRC License / ID','Valid and not expired.'],
+['Civil Service Eligibility (LET/PBET)','Copy of certificate on file.'],
+['Diploma and TOR','Certified true copy.'],
+['Service Record','Up to date.'],
+['PSA Birth / Marriage Certificate','Name matches other documents.'],
+['NBI Clearance and Medical Certificate','Valid.'],
+['SALN','Filed every year.'],
+['GSIS, PhilHealth, Pag-IBIG, TIN','Recorded and matches the PDS.'],
+['Performance Ratings (IPCRF)','Complete for each SY.'],
+['Training Certificates and Awards','Arranged by date.'],
+['Leave Records (CS Form 6)','Leave credits match.'],
+['Designation / Special Orders','Current orders attached.'],
+['Position Description Form','Signed and up to date.'],
+['Administrative cases (if any)','Separate, confidential file.']]}];
+
+const KPI=[
+['Access and Participation',[
+['k1','Enrollment rate','Enrolled ÷ target enrollment','100%'],
+['k2','Learner attendance rate','Days present ÷ class days (SF2/SF4)','95%'],
+['k3','Retention rate','Enrolled at end ÷ at start','98%'],
+['k4','Dropout rate','Dropouts ÷ total enrollment','< 1%'],
+['k5','Promotion rate','Promoted ÷ enrollment (SF5/SF6)','98%'],
+['k6','Repetition rate','Retained ÷ enrollment','< 2%'],
+['k7','Completion / cohort survival','Graduates ÷ entrants at start of cycle',''],
+['k8','Transition rate','Continued ÷ completed','']]],
+['Learning Quality',[
+['k9','MPS (average of all subjects)','Average % of correct answers in the term exam','75%'],
+['k10','Proficient and above','Proficient/Advanced ÷ total learners',''],
+['k11','Non-readers (Phil-IRI/CRLA)','Number of non-readers in the post-test','0'],
+['k12','Wasted / severely wasted','Count based on SF8',''],
+['k13','Reached by intervention','Served ÷ in need','100%']]],
+['Teacher Performance',[
+['k14','Teacher attendance rate','Days present ÷ work days (DTR)','97%'],
+['k15','LAC sessions conducted','Conducted ÷ planned','100%'],
+['k16','Teachers rated VS/Outstanding','VS/O ÷ total teachers (IPCRF)',''],
+['k17','Reports submitted on time','On time ÷ required reports','100%']]],
+['Governance and Community',[
+['k18','SBM level','Level I / II / III',''],
+['k19','SIP/AIP accomplishment','Completed ÷ planned activities','90%'],
+['k20','MOOE liquidation','Liquidated ÷ received','100%'],
+['k21','Drills conducted (DRRM)','Number of earthquake/fire drills','4']]]];
+
+const DONTS=['Require more than one rated classroom observation in a school year.','Set a minimum number of walkthroughs or coaching sessions, or rate them.','Require a separate demo lesson or special lesson plan just for PMES.','Ask teachers to reprint, reformat, bind or repackage documents that already serve as authentic evidence.','Add local MOV requirements or quotas that conflict with national policy.','Judge teachers by how their folders look; what counts is actual teaching.'];
+const MEMOS=[['DM-CID-2026-325','Submission of Classroom Programs for SY 2026-2027','May 20, 2026'],['DM No. 686, s. 2025','Weekly Presentation of District IS, M&E and TA Results','Dec. 26, 2025'],['DM-SGOD-2026-68','Cascading of Instructional Supervision and Leadership Online Training','Jan. 21, 2026'],['DM No. 548, s. 2026','Monitoring, Instructional Supervision and Intervention for ALS Learners','2026']];
+
+try{const r=document.documentElement;r.lang='en';r.setAttribute('translate','no');r.classList.add('notranslate');document.body.setAttribute('translate','no');document.body.classList.add('notranslate');const m=document.createElement('meta');m.name='google';m.content='notranslate';document.head.appendChild(m)}catch(e){}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+let S={teachers:{},school:{name:'',sy:'2026–2027',kpi:{}}};
+let mode='loading',db=null,dl=null,view='dashboard',cur=null,curCat='a',query='',fStage='',showAdd=false,confirmDel=false,editInfo=false,pendingRender=false,denied=false;
+const LS='teacher-monitoring-v1';
+
+function stats(t,cats){let c=0,p=0,n=0,na=0,tot=0;(cats||CATS).forEach(cat=>cat.items.forEach((_,i)=>{const v=(t.checks||{})[cat.id+i];tot++;if(v==='c')c++;else if(v==='p')p++;else if(v==='n')n++;else if(v==='na')na++;}));const app=tot-na,chk=c+p+n;return{c,p,n,na,tot,u:app-chk,chk,pct:chk?Math.round((c+p*.5)/app*100):null,gaps:p+n};}
+const col=p=>p==null?'var(--na)':p>=90?'var(--green)':p>=60?'var(--amber)':'var(--red)';
+const cellBg=p=>p==null?'var(--na)':`color-mix(in srgb,${col(p)} ${p>=90?22:18}%,var(--panel))`;
+const list=()=>Object.values(S.teachers).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+const gapItems=t=>{const out=[];CATS.forEach(cat=>cat.items.forEach((it,i)=>{const v=(t.checks||{})[cat.id+i];if(v==='n'||v==='p')out.push({cat,it,v});}));return out};
+const done201=t=>{const s=stats(t,[CATS[5]]);return s.u===0&&s.gaps===0&&s.chk>0};
+const cotDone=t=>(t.checks||{}).c2==='c';
+
+function toast(m){const el=document.getElementById('toast');el.textContent=m;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
+function errMsg(e){const c=e&&e.code;return c==='quota_exceeded'?'Storage is full. Delete some records.':c==='invalid_argument'?'Not saved: you do not have permission to edit.':'Not saved. Please try again.'}
+
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Cannot save in this browser.')}}
+const queues={};
+function persist(t){if(mode==='db'){const body=JSON.parse(JSON.stringify(t));queues[t.id]=(queues[t.id]||Promise.resolve()).then(()=>db.collection('teachers').doc(t.id).set(body)).catch(e=>toast(errMsg(e)))}else saveLocal()}
+let sq=Promise.resolve();
+function saveSchool(){if(mode==='db'){const body=JSON.parse(JSON.stringify(S.school));sq=sq.then(()=>db.doc('school/profile').set(body)).catch(e=>toast(errMsg(e)))}else saveLocal()}
+function removeT(id){delete S.teachers[id];if(mode==='db')db.collection('teachers').doc(id).delete().catch(e=>toast(errMsg(e)));else saveLocal()}
+const newId=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+function requestRender(){const a=document.activeElement;if(a&&app.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){pendingRender=true;return}render()}
+app.addEventListener('focusout',()=>{if(pendingRender){pendingRender=false;setTimeout(()=>{if(!app.contains(document.activeElement)||!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))render();else pendingRender=true},0)}});
+
+function header(){document.getElementById('schoolName').value=S.school.name||'';document.getElementById('schoolSy').value=S.school.sy||'';document.querySelectorAll('nav.tabs a,nav.bnav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.view===(view==='detail'?'guro':view)));document.querySelectorAll('nav.tabs a[aria-current],nav.bnav a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));navInd()}
+
+function banner(){if(mode==='local')return '<div class="notice">Data is saved only in this browser on this device. Use the same browser each time, and download reports to share them.</div>';return ''}
+
+function render(){header();if(denied){app.innerHTML='<div class="empty"><h2>For the School Head only</h2><p>Teacher monitoring is visible only to the owner and Editors of this page.</p></div>';return}
+if(mode==='loading'){app.innerHTML='<p>Loading data…</p>';return}
+const prevInd=captureInd();app.innerHTML=banner()+(view==='dashboard'?vDash():view==='guro'?vList():view==='pasahan'?vSub():view==='reports'?vReports():view==='detail'?vDetail():view==='kpi'?vKpi():vGabay());
+const key=view+(view==='detail'?cur:'')+(Object.keys(S.teachers).length?'1':'0')+(showAdd?'a':'');
+const sec=[view,curCat,curFreq,curSub[curFreq]||'',curTermW].join('|');const same=key===render.last;if(!same){render.last=key;app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter')}else if(sec!==render.sec&&!reduceMotion()){app.querySelectorAll('.ctabs ~ section.panel').forEach(e=>e.classList.add('swap'))}render.sec=sec;placeInd(prevInd);popLast()}
+
+let lastPop=null;
+const reduceMotion=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function captureInd(){const o={};document.querySelectorAll('.ctabs').forEach(g=>{const b=g.querySelector('button[aria-pressed=true]');if(b)o[g.getAttribute('aria-label')]={l:b.offsetLeft,t:b.offsetTop,w:b.offsetWidth,sl:g.scrollLeft}});return o}
+function placeInd(prev){document.querySelectorAll('.ctabs').forEach(g=>{g.querySelectorAll('.ind').forEach(x=>x.remove());const b=g.querySelector('button[aria-pressed=true]');if(!b)return;const i=document.createElement('span');i.className='ind';i.setAttribute('aria-hidden','true');g.prepend(i);const p=prev&&prev[g.getAttribute('aria-label')];if(p)g.scrollLeft=p.sl;const set=(l,t,w)=>{i.style.transform='translate('+l+'px,'+t+'px)';i.style.width=w+'px';i.style.height=b.offsetHeight+'px'};if(p&&(p.l!==b.offsetLeft||p.t!==b.offsetTop||p.w!==b.offsetWidth)&&!reduceMotion()){set(p.l,p.t,p.w);i.getBoundingClientRect();i.classList.add('anim');set(b.offsetLeft,b.offsetTop,b.offsetWidth)}else set(b.offsetLeft,b.offsetTop,b.offsetWidth);if(b.offsetLeft<g.scrollLeft||b.offsetLeft+b.offsetWidth>g.scrollLeft+g.clientWidth)g.scrollTo({left:Math.max(0,b.offsetLeft-24),behavior:reduceMotion()?'auto':'smooth'})})}
+function navInd(){const n=document.querySelector('nav.tabs');if(!n)return;let i=n.querySelector('.navind');if(!i){i=document.createElement('span');i.className='navind';i.setAttribute('aria-hidden','true');n.appendChild(i)}const a=n.querySelector('a[aria-current]');if(!a){i.style.opacity=0;return}i.style.opacity=1;i.style.width=a.offsetWidth+'px';i.style.transform='translateX('+a.offsetLeft+'px)'}
+function popLast(){const p=lastPop;lastPop=null;if(!p||reduceMotion())return;const q=v=>{try{return CSS.escape(v)}catch(e){return v}};let el=null;if(p.a==='set')el=app.querySelector('.seg button[data-k="'+q(p.k)+'"][aria-pressed=true]');else if(p.a==='cyc')el=app.querySelector('[data-act=cyc][data-id="'+q(p.id)+'"][data-s="'+q(p.s)+'"][data-k="'+q(p.k)+'"]');else if(p.a==='subset')el=app.querySelector('.seg button[data-s="'+q(p.s)+'"][aria-pressed=true]');if(el)el.classList.add('pop')}
+let rsz;window.addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{placeInd({});navInd()},120)});
+function emptyState(){return `<div class="empty"><h2>No teachers yet</h2><p>Add your school's teachers to see who has gaps in documents, SF, PMES, PPST and the 201 File.</p><div class="toolbar" style="justify-content:center"><button class="btn pri" data-act="goadd">Add teacher</button><button class="btn" data-act="sample">Try with 3 sample teachers</button></div></div>`}
+
+const initials=n=>(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const avatar=t=>`<span class="av" aria-hidden="true">${esc(initials(t.name))}</span>`;
+function ring(p){const r=66,C=2*Math.PI*r,off=C*(1-(p||0)/100);return `<svg viewBox="0 0 170 170" class="ring" role="img" aria-label="Average compliance ${p==null?'none yet':p+'%'}"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dea3"/><stop offset=".6" stop-color="#c9a654"/><stop offset="1" stop-color="#9c7b36"/></linearGradient></defs><circle cx="85" cy="85" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="13"/><circle cx="85" cy="85" r="${r+14}" fill="none" stroke="rgba(217,188,114,.18)" stroke-width="1"/>${p?`<circle class="arc" style="--c:${C.toFixed(1)}" cx="85" cy="85" r="${r}" fill="none" stroke="url(#rg)" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 85 85)"/>`:''}<text x="85" y="90" text-anchor="middle" class="rv">${p==null?'—':p+'%'}</text><text x="85" y="114" text-anchor="middle" class="rl">COMPLIANCE</text></svg>`}
+
+function vDash(){const T=list();if(!T.length)return emptyState();
+const st=T.map(t=>({t,s:stats(t)}));const withGaps=st.filter(x=>x.s.gaps>0).length;const checked=st.filter(x=>x.s.chk>0);const avg=checked.length?Math.round(checked.reduce((a,x)=>a+x.s.pct,0)/checked.length):null;
+const tot={c:0,p:0,n:0,na:0,u:0};st.forEach(({s})=>{tot.c+=s.c;tot.p+=s.p;tot.n+=s.n;tot.na+=s.na;tot.u+=s.u});const all=tot.c+tot.p+tot.n+tot.na+tot.u||1;
+const dist=[['Complied',tot.c,'#2f9a77'],['Partial',tot.p,'#d39b3c'],['Missing',tot.n,'#c2475a'],['N/A',tot.na,'#7b8191'],['Not reviewed',tot.u,'rgba(255,255,255,.16)']];
+const title=withGaps?`${withGaps} of ${T.length} teachers still have gaps`:checked.length===T.length?'All reviewed teachers are complete':`${T.length-checked.length} teachers not yet reviewed`;
+const sub=withGaps?`${tot.p+tot.n} items are Missing or Partial, and ${tot.u} are not yet reviewed.`:`${tot.u} items not yet reviewed.`;
+const hero=`<section class="hero"><div class="hero-l"><p class="hero-sy">${S.school.name?esc(S.school.name)+', ':''}SY ${esc(S.school.sy||'2026–2027')}</p><h2>${title}</h2><p class="hero-sub">${sub}</p>
+<div class="distbar" role="img" aria-label="Status distribution of all items">${dist.filter(d=>d[1]).map(d=>`<i style="width:${(d[1]/all*100).toFixed(2)}%;background:${d[2]}"></i>`).join('')}</div>
+<div class="dlegend">${dist.map(d=>`<span><i style="background:${d[2]}"></i>${d[0]}<b>${d[1]}</b></span>`).join('')}</div>
+<div class="toolbar" style="margin:22px 0 0"><button class="btn pri" data-act="goadd">+ Add teacher</button><a class="btn ghost" href="#guro">View teachers</a></div></div>
+<div class="hero-r">${ring(avg)}</div>
+<div class="hfigs"><div class="hfig"><b>${T.length}</b><span>Teachers</span></div><div class="hfig"><b>${withGaps}</b><span>With gaps</span></div><div class="hfig"><b>${T.filter(cotDone).length}<small>/${T.length}</small></b><span>COT completed</span></div><div class="hfig"><b>${T.filter(done201).length}<small>/${T.length}</small></b><span>201 File complete</span></div></div></section>`;
+const rows=st.slice().sort((a,b)=>(a.s.pct??101)-(b.s.pct??101)).map(({t,s})=>`<tr class="row" data-act="open" data-id="${esc(t.id)}"><td><span class="who">${avatar(t)}<span><b>${esc(t.name)}</b>${t.sample?' <span class="tag">Sample</span>':''}<small>${esc(t.position)}</small></span></span></td>${CATS.map(cat=>{const p=stats(t,[cat]).pct;return `<td><span class="cell" style="background:${cellBg(p)};color:${p==null?'var(--mute)':col(p)}">${p==null?'—':p+'%'}</span></td>`}).join('')}<td><span class="cell total" style="background:${cellBg(s.pct)};color:${s.pct==null?'var(--mute)':col(s.pct)}">${s.pct==null?'—':s.pct+'%'}</span></td><td><span class="gapn${s.gaps?' on':''}">${s.gaps}</span></td></tr>`).join('');
+const mRows=`<div class="mlist">${st.slice().sort((a,b)=>(a.s.pct??101)-(b.s.pct??101)).map(({t,s})=>`<div class="mrow" data-act="open" data-id="${esc(t.id)}" role="button" tabindex="0"><span class="who">${avatar(t)}<span><b>${esc(t.name)}</b><small>${esc(t.position)}</small></span></span><span class="mpct" style="color:${s.pct==null?'var(--mute)':col(s.pct)}">${s.pct==null?'—':s.pct+'%'}<small style="color:${s.gaps?'var(--red)':'var(--mute)'}">${s.gaps} gaps</small></span><span class="mbars">${CATS.map(c=>{const p=stats(t,[c]).pct;return `<i title="${esc(c.name)}"><span><em style="width:${p||0}%;background:${col(p)}"></em></span><small>${c.short}</small></i>`}).join('')}</span></div>`).join('')}</div>`;const catAvg=CATS.map(cat=>{const ps=T.map(t=>stats(t,[cat]).pct).filter(p=>p!=null);return {cat,p:ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length):null}});
+const counts={};T.forEach(t=>gapItems(t).forEach(g=>{const k=g.it[0];counts[k]=counts[k]||{n:0,cat:g.cat.short};counts[k].n++}));const top=Object.entries(counts).sort((a,b)=>b[1].n-a[1].n).slice(0,6);
+const focus=st.filter(x=>x.s.gaps>0).sort((a,b)=>(a.s.pct??0)-(b.s.pct??0)).slice(0,3);
+const byStage=[1,2,3,4].map(k=>T.filter(t=>stageOf(t.position)===k).length);const stageCol=['#c9a654','#2f6f9a','#1d6f55','#6b3fa0'];
+const focusPanel=`<section class="panel"><h3>Needs attention</h3><p class="sub">Teachers with the lowest compliance and open gaps</p>${focus.length?`<div class="focus">${focus.map(({t,s})=>{const g=gapItems(t).slice(0,3);return `<article class="fc" data-act="open" data-id="${esc(t.id)}"><div class="who">${avatar(t)}<span><b>${esc(t.name)}</b><small>${esc(t.position)}</small></span><strong style="color:${col(s.pct)}">${s.pct==null?'—':s.pct+'%'}</strong></div><ul>${g.map(x=>`<li><i class="dot" style="background:${x.v==='n'?'var(--red)':'var(--amber)'}"></i>${esc(x.it[0])}</li>`).join('')}${s.gaps>3?`<li class="more">+ ${s.gaps-3} more</li>`:''}</ul><span class="go" data-p="${s.pct==null?'—':s.pct+'%'}" style="--pc:${col(s.pct)}">Open →</span></article>`}).join('')}</div>`:'<p class="sub">No teachers with gaps.</p>'}</section>`;
+const stagePanel=`<section class="panel"><h3>By career stage</h3><p class="sub">Based on position (DM 089, s. 2025)</p><div class="stagebar">${byStage.map((n,i)=>n?`<i style="width:${n/T.length*100}%;background:${stageCol[i]}"></i>`:'').join('')}</div><div class="stagelist">${byStage.map((n,i)=>`<div><i style="background:${stageCol[i]}"></i><span>${STAGE[i+1].n}<small>COT ${STAGE[i+1].cot}</small></span><b>${n}</b></div>`).join('')}</div></section>`;
+return hero+`<div class="dash"><div class="side">
+<section class="panel"><div class="ph"><div><h3>Compliance by teacher</h3><p class="sub">Lowest first. Select a teacher to open their checklist.</p></div></div><div class="scroll dt"><table class="grid"><thead><tr><th>Teacher</th>${CATS.map(c=>`<th title="${esc(c.name)}">${c.short}</th>`).join('')}<th>Overall</th><th>Gaps</th></tr></thead><tbody>${rows}</tbody></table></div>${mRows}
+<div class="legend"><span><i style="background:var(--green)"></i>90–100%</span><span><i style="background:var(--amber)"></i>60–89%</span><span><i style="background:var(--red)"></i>Below 60%</span><span><i style="background:var(--na);border:1px solid var(--line)"></i>Not yet reviewed</span></div></section>
+${subDash()}${focusPanel}</div>
+<aside class="side"><section class="panel"><h3>By area</h3><p class="sub">Average compliance across all teachers</p><div class="catbars">${catAvg.map(({cat,p})=>`<div class="cb"><span>${cat.name}</span><b style="color:${p==null?'var(--mute)':col(p)}">${p==null?'—':p+'%'}</b><span class="track"><i style="width:${p||0}%;background:${col(p)}"></i></span></div>`).join('')}</div></section>
+<section class="panel"><h3>Most common gaps</h3><p class="sub">Number of teachers with Missing or Partial</p>${top.length?`<ol class="miss">${top.map(([k,v])=>`<li><span>${esc(k)} <em>${esc(v.cat)}</em></span><b>${v.n}</b><span class="bar"><i style="width:${Math.round(v.n/T.length*100)}%"></i></span></li>`).join('')}</ol>`:'<p class="sub">No gaps recorded yet.</p>'}</section>${stagePanel}</aside></div>`}
+
+const FREQ={m:'Monthly',w:'Weekly',t:'Per Term',y:'Yearly'};
+// [id, dalas, pasahan, paliwanag, karaniwang deadline]
+const SUBS=[
+['s7','m','SF2 – Monthly Attendance Report','Complete monthly totals; basis of SF4','First week of the following month'],
+['s6','m','DTR (CS Form 48)','Signed by the teacher; basis for salary and leave','Last day of the month'],
+['s8','m','Monthly accomplishment report','Report of activities, programs and interventions','Last week of the month'],
+['s4','w','DLL/DLP','For School Head checking and signature','Friday before the week'],
+['s5','w','Intervention / remedial log','Record of reading and numeracy interventions','Every Friday'],
+['s9','t','Class record and grading sheet','Complete with correct computation','End of term'],
+['s10','t','Term exam, TOS and item analysis / MPS','Includes answer key','One week after the exam'],
+['s11','t','SF9 (Report Card) and PTC','Distributed to parents; PTC attendance recorded','Card day'],
+['s12','t','Learner progress / intervention report','List of struggling learners and actions taken','End of term'],
+['s13','y','SF1 – School Register','Complete LRNs and learner data','First month of the SY'],
+['s14','y','SF8 – Health and Nutrition','Baseline and endline BMI','Start and end of SY'],
+['s15','y','Reading assessment (pre and post)','Phil-IRI, CRLA or prescribed assessment','Start and end of SY'],
+['s16','y','SF5, SF6 and SF10','Promotion and permanent records','End of SY'],
+['s17','y','e-SAT and IPCRF','Planning at the start; final rating at the end','Per PMES calendar'],
+['s18','y','SALN','Statement of Assets, Liabilities and Net Worth','April 30'],
+['s19','y','Updated PDS (CSC Form 212)','When personal data changes','As needed']];
+// School calendar SY 2026–2027, DO 009, s. 2026 (tatlong term)
+const CAL={terms:[['2026-06-08','2026-09-15'],['2026-09-16','2026-12-18'],['2027-01-04','2027-04-08']]};
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'],MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const Dt=s=>new Date(s+'T00:00:00');
+const today=()=>{const x=new Date();x.setHours(0,0,0,0);return x};
+const monday=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const SYM=(()=>{const a=[];for(let d=new Date(2026,5,1);d<=new Date(2027,3,1);d=new Date(d.getFullYear(),d.getMonth()+1,1))a.push(d);return a})();
+function termWeeks(i){const s=Dt(CAL.terms[i][0]),e=Dt(CAL.terms[i][1]);const m=monday(s);if(m<s)m.setDate(m.getDate()+7);const out=[];for(const d=new Date(m);d<=e;d.setDate(d.getDate()+7))out.push(new Date(d));return out}
+const curTerm=()=>{const t=today();for(let i=2;i>=0;i--)if(t>=Dt(CAL.terms[i][0]))return i;return 0};
+const syKey=()=>String(S.school.sy||'2026-2027').replace(/[^0-9]/g,'').slice(0,8)||'sy';
+function periods(f,term){const t=today(),tm=monday(t),cm=new Date(t.getFullYear(),t.getMonth(),1);
+if(f==='m')return SYM.map(d=>({key:'m'+d.getFullYear()+'-'+pad(d.getMonth()+1),label:MS[d.getMonth()],sub:String(d.getFullYear()),full:MONTHS[d.getMonth()]+' '+d.getFullYear(),past:d<cm,cur:+d===+cm}));
+if(f==='w')return termWeeks(term).map(d=>{const e=new Date(d);e.setDate(d.getDate()+4);return {key:'w'+ymd(d),label:MS[d.getMonth()]+' '+d.getDate(),sub:'T'+(term+1),full:`Week of ${MS[d.getMonth()]} ${d.getDate()}–${e.getMonth()===d.getMonth()?'':MS[e.getMonth()]+' '}${e.getDate()}`,past:d<tm,cur:+d===+tm}});
+if(f==='t')return [0,1,2].map(i=>({key:'t'+(i+1)+'-'+syKey(),label:'Term '+(i+1),sub:'',full:'Term '+(i+1),past:Dt(CAL.terms[i][1])<t,cur:t>=Dt(CAL.terms[i][0])&&t<=Dt(CAL.terms[i][1])}));
+return [{key:'y'+syKey(),label:'SY',sub:'',full:'SY '+(S.school.sy||'2026–2027'),past:false,cur:true}]}
+const allPeriods=f=>f==='w'?[0,1,2].flatMap(i=>periods('w',i)):periods(f);
+const subItems=f=>SUBS.filter(s=>s[1]===f);
+const dlOf=s=>(S.school.deadlines||{})[s[0]]||s[4];
+const sv=(t,s,k)=>(t.subs||{})[s[0]+'@'+k]||'';
+const isIn=v=>v==='on'||v==='late';
+const owed=(t,s)=>allPeriods(s[1]).filter(p=>p.past&&!isIn(sv(t,s,p.key))).length;
+const owedAll=t=>SUBS.filter(s=>s[1]!=='y').reduce((a,s)=>a+owed(t,s),0);
+const SUBL={on:['✓','Submitted'],late:['!','Late'],no:['✗','Not submitted']};
+let curFreq='m',curTermW=curTerm();const curSub={m:'s7',w:'s4',t:'s9'};
+
+function subTable(T,s,ps){return `<div class="mlist">${T.map(t=>{const o=owed(t,s);return `<div class="msub"><div class="msh"><span class="who">${avatar(t)}<span><b>${esc(t.name)}</b><small>${esc(t.position)}</small></span></span><span class="gapn${o?' on':''}" title="Missing">${o}</span></div>${pchips(t,s,ps)}</div>`}).join('')}</div><div class="scroll dt"><table class="subt"><thead><tr><th>Teacher</th>${ps.map(p=>`<th class="${p.cur?'cur':''}"><span class="sh">${p.label}</span><small>${p.cur?'Now':p.sub}</small><button class="mini" data-act="colall" data-s="${s[0]}" data-k="${p.key}" title="Mark everyone without a record as submitted">✓ All</button></th>`).join('')}<th>Missing<small>whole SY</small></th></tr></thead><tbody>${T.map(t=>{const o=owed(t,s);return `<tr><td><span class="who">${avatar(t)}<span><b>${esc(t.name)}</b><small>${esc(t.position)}</small></span></span></td>${ps.map(p=>{const v=sv(t,s,p.key);return `<td class="${p.cur?'cur':''}"><button class="sc ${v}${!p.past&&!p.cur&&!v?' fut':''}${p.past&&!isIn(v)?' due':''}" data-act="cyc" data-id="${esc(t.id)}" data-s="${s[0]}" data-k="${p.key}" title="${esc(p.full)}: ${v?SUBL[v][1]:p.past?'No record (overdue)':'No record yet'}" aria-label="${esc(t.name)}, ${esc(s[2])}, ${esc(p.full)}: ${v?SUBL[v][1]:'no record yet'}">${v?SUBL[v][0]:''}</button></td>`}).join('')}<td><span class="gapn${o?' on':''}">${o}</span></td></tr>`}).join('')}</tbody></table></div>`}
+
+function vSub(){const T=list();if(!T.length)return emptyState();const f=curFreq,items=subItems(f);
+const tot=T.reduce((a,t)=>a+owedAll(t),0);
+let body='';
+if(f==='y'){const k='y'+syKey();body=`<section class="panel"><div class="toolbar" style="justify-content:space-between;margin-bottom:6px"><h3>Yearly submissions, SY ${esc(S.school.sy||'2026–2027')}</h3></div><div class="scroll"><table class="subt"><thead><tr><th>Teacher</th>${items.map(s=>`<th><span class="sh">${esc(s[2])}</span><small>${esc(dlOf(s))}</small><button class="mini" data-act="colall" data-s="${s[0]}" data-k="${k}">✓ All</button></th>`).join('')}</tr></thead><tbody>${T.map(t=>`<tr><td><span class="who">${avatar(t)}<span><b>${esc(t.name)}</b><small>${esc(t.position)}</small></span></span></td>${items.map(s=>{const v=sv(t,s,k);return `<td><button class="sc ${v}" data-act="cyc" data-id="${esc(t.id)}" data-s="${s[0]}" data-k="${k}" aria-label="${esc(t.name)}, ${esc(s[2])}: ${v?SUBL[v][1]:'no record yet'}">${v?SUBL[v][0]:''}</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
+else{const s=SUBS.find(x=>x[0]===curSub[f])||items[0];const ps=f==='w'?periods('w',curTermW):periods(f);const due=ps.filter(p=>p.past).length;
+body=`<div class="ctabs subpick" role="group" aria-label="Submissions">${items.map(x=>{const o=T.reduce((a,t)=>a+owed(t,x),0);return `<button data-act="subitem" data-s="${x[0]}" aria-pressed="${x[0]===s[0]}">${esc(x[2])}<small class="${o?'bad':'ok'}">${o?o+' missing':'✓'}</small></button>`}).join('')}</div>
+<section class="panel"><div class="toolbar" style="justify-content:space-between;margin-bottom:2px"><div><h3>${esc(s[2])}</h3><p class="sub" style="margin:2px 0 0">${esc(s[3])}. Deadline: ${esc(dlOf(s))}.</p></div>${f==='w'?`<div class="seg" translate="no">${[0,1,2].map(i=>`<button data-act="wterm" data-t="${i}" aria-pressed="${curTermW===i}">Term ${i+1}</button>`).join('')}</div>`:''}</div>
+<p class="sub">${f==='m'?'Each month of SY 2026–2027, June to April.':f==='w'?`Weeks of Term ${curTermW+1} (${esc(fmtD(CAL.terms[curTermW][0]))} – ${esc(fmtD(CAL.terms[curTermW][1]))}).`:'The three terms of SY 2026–2027.'} ${due} have passed. Click a box to change its status.</p>
+${subTable(T,s,ps)}`}
+return `<div class="finding"><div><h2>${tot?`${tot} submissions still missing`:'No missing submissions'}</h2><p>From June 2026 to date, per the SY 2026–2027 school calendar (DO 009, s. 2026). The current month, week and term are not counted yet.</p></div></div>
+<div class="ctabs" role="group" aria-label="Submission frequency">${Object.keys(FREQ).map(k=>{const o=k==='y'?0:T.reduce((a,t)=>a+subItems(k).reduce((b,s)=>b+owed(t,s),0),0);return `<button data-act="freq" data-f="${k}" aria-pressed="${k===f}">${FREQ[k]}<small class="${k==='y'?'':o?'bad':'ok'}">${k==='y'?subItems(k).length+' items':o?o+' missing':'✓'}</small></button>`}).join('')}</div>
+${body}
+<div class="legend"><span><i class="lg on"></i>Submitted</span><span><i class="lg late"></i>Late</span><span><i class="lg no"></i>Not submitted</span><span><i class="lg due"></i>Overdue, no record</span><span><i class="lg"></i>Not yet due</span></div></section>
+<details class="panel sec"><summary>Schedule and deadlines of all submissions</summary><p class="sub">Defaults reflect common practice. Edit deadlines to match your school or SDO.</p><div class="scroll"><table class="ref"><thead><tr><th>Submission</th><th>Frequency</th><th>Deadline</th></tr></thead><tbody>${SUBS.map(s=>`<tr><td><b>${esc(s[2])}</b><small class="db">${esc(s[3])}</small></td><td style="white-space:nowrap">${FREQ[s[1]]}</td><td><input data-dl="${s[0]}" value="${esc(dlOf(s))}" aria-label="Deadline for ${esc(s[2])}"></td></tr>`).join('')}</tbody></table></div></details>`}
+const fmtD=s=>{const d=Dt(s);return MS[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()};
+
+function subDash(){const T=list();const rows=['s7','s6','s4'].map(id=>SUBS.find(s=>s[0]===id)).map(s=>({s,miss:T.map(t=>({t,o:owed(t,s)})).filter(x=>x.o)}));const unit=s=>s[1]==='m'?'month(s)':'week(s)';
+return `<section class="panel"><div class="ph"><div><h3>SF2, DTR and DLL submissions</h3><p class="sub">Teachers up to date from June 2026 to now</p></div><a class="btn small" href="#pasahan">Open</a></div><div class="catbars">${rows.map(({s,miss})=>{const n=T.length-miss.length,q=Math.round(n/T.length*100);return `<div class="cb"><span>${esc(s[2])} <em class="muted">${FREQ[s[1]]}</em></span><b style="color:${col(q)}">${n}/${T.length} updated</b><span class="track"><i style="width:${q}%;background:${col(q)}"></i></span>${miss.length?`<small class="missn">Missing: ${miss.slice(0,4).map(x=>`${esc(x.t.name)} (${x.o} ${unit(s)})`).join(', ')}${miss.length>4?` and ${miss.length-4} more`:''}</small>`:''}</div>`}).join('')}</div></section>`}
+
+function pchips(t,s,ps){return `<div class="pchips">${ps.map(p=>{const v=sv(t,s,p.key);return `<button class="pc ${v}${p.cur?' cur':''}${!p.past&&!p.cur&&!v?' fut':''}${p.past&&!isIn(v)?' due':''}" data-act="cyc" data-id="${esc(t.id)}" data-s="${s[0]}" data-k="${p.key}" title="${esc(p.full)}: ${v?SUBL[v][1]:'no record yet'}">${p.label}<small>${v?SUBL[v][1]:p.cur?'Now':p.past?'Missing':''}</small></button>`}).join('')}</div>`}
+function detailSub(t){const o=owedAll(t);return `<section class="panel"><div class="toolbar" style="justify-content:space-between;margin-bottom:4px"><h3>Submissions</h3><a class="btn small" href="#pasahan">View all teachers</a></div><p class="sub">${o?`${o} submissions are overdue with no record.`:'Up to date on all past submissions.'} Click a month, week or term to change its status.</p>
+${['m','t','y'].map(f=>`<h4 class="fh">${FREQ[f]}</h4>${subItems(f).map(s=>{const ow=f==='y'?0:owed(t,s);return `<div class="srow"><div><b>${esc(s[2])}</b>${ow?` <span class="chip r">${ow} missing</span>`:''}<p>Deadline: ${esc(dlOf(s))}</p></div>${pchips(t,s,periods(f))}</div>`}).join('')}`).join('')}
+<h4 class="fh">Weekly</h4>${subItems('w').map(s=>{const ow=owed(t,s);return `<div class="srow"><div><b>${esc(s[2])}</b>${ow?` <span class="chip r">${ow} missing</span>`:''}<p>Deadline: ${esc(dlOf(s))}</p></div>${[0,1,2].map(i=>`<p class="tl">Term ${i+1}</p>${pchips(t,s,periods('w',i))}`).join('')}</div>`}).join('')}</section>`}
+
+const REPORTS=[
+['summary','Teacher Monitoring Summary','Compliance of every teacher by area, with open gaps.'],
+['monthly','Monthly Submission Report','SF2, DTR, accomplishment report and weekly DLL for one month.'],
+['term','Term Submission Report','Class records, exams, SF9 and intervention reports for one term, with COT status.'],
+['kpi','School KPI Report','Targets, actual results and status of school KPIs.'],
+['teacher','Individual Teacher Report','One teacher’s gaps, notes and overdue submissions, with signature lines.']];
+let repSel='summary',repMonth=null,repTerm=curTerm(),repTeacher=null;
+const R=()=>Object.assign({region:'Region II – Cagayan Valley',division:'Schools Division of Isabela',district:'',sid:'',addr:'',head:'',headPos:'School Head',psds:''},S.school.rep);
+const stTxt=v=>v==='on'?'Submitted':v==='late'?'Late':v==='no'?'Not submitted':'No record';
+const today8=()=>new Date().toLocaleDateString('en-PH',{month:'long',day:'numeric',year:'numeric'});
+const repMonthIdx=()=>{if(repMonth!=null)return repMonth;const t=today();let i=SYM.findIndex(d=>d.getFullYear()===t.getFullYear()&&d.getMonth()===t.getMonth());if(i<0)i=t<SYM[0]?0:SYM.length;return Math.max(0,i-1)};
+function repSign(teacher){const r=R();const foot=[r.addr,r.sid?'School ID: '+r.sid:'',r.contact].filter(Boolean).map(esc).join('  |  ');return `<table class="sig"><tr>${teacher?`<td>Conforme:<br><br><br><b>${esc(String(teacher.name).toUpperCase())}</b><br>${esc(teacher.position)}</td>`:''}<td>Prepared by:<br><br><br><b>${esc(String(r.head||'______________________').toUpperCase())}</b><br>${esc(r.headPos)}</td><td>Noted by:<br><br><br><b>${esc(String(r.psds||'______________________').toUpperCase())}</b><br>Public Schools District Supervisor</td></tr></table>${foot?`<p class="rule thin">&nbsp;</p><p class="foot">${foot}</p>`:''}<p class="rd">Generated on ${today8()} from the Teacher Monitoring tool.</p>`}
+function repSummary(){const T=list();const st=T.map(t=>({t,s:stats(t)}));const ch=st.filter(x=>x.s.chk);const avg=ch.length?Math.round(ch.reduce((a,x)=>a+x.s.pct,0)/ch.length)+'%':'—';
+return repHead('Teacher Monitoring Summary',`SY ${S.school.sy||'2026–2027'}, as of ${today8()}`)+`<p>Teachers monitored: <b>${T.length}</b>. Average compliance: <b>${avg}</b>. Teachers with gaps: <b>${st.filter(x=>x.s.gaps).length}</b>. COT completed: <b>${T.filter(cotDone).length} of ${T.length}</b>. Complete 201 File: <b>${T.filter(done201).length} of ${T.length}</b>.</p>
+<table class="rtab"><thead><tr><th>No.</th><th>Name of Teacher</th><th>Position</th>${CATS.map(c=>`<th>${c.short}</th>`).join('')}<th>Overall</th><th>Gaps</th><th>Main gaps</th></tr></thead><tbody>${st.map(({t,s},i)=>{const g=gapItems(t);return `<tr><td class="c">${i+1}</td><td>${esc(t.name)}</td><td>${esc(t.position)}</td>${CATS.map(c=>{const p=stats(t,[c]).pct;return `<td class="c">${p==null?'—':p+'%'}</td>`}).join('')}<td class="c"><b>${s.pct==null?'—':s.pct+'%'}</b></td><td class="c">${s.gaps}</td><td>${g.slice(0,3).map(x=>esc(x.it[0])).join('; ')}${g.length>3?`; and ${g.length-3} more`:''}</td></tr>`}).join('')}</tbody></table>
+<p class="note">Docs = Teaching Documents; SF = Class Records and School Forms; PMES = PMES and Classroom Observation; PPST = PPST Indicators; Class = Classroom and Professional Conduct; 201 = 201 File. Compliance counts Complied as 1 and Partial as half, over applicable items.</p>`+repSign()}
+function repMonthly(){const T=list(),d=SYM[repMonthIdx()],mk='m'+d.getFullYear()+'-'+pad(d.getMonth()+1),ms=subItems('m'),dll=SUBS.find(s=>s[0]==='s4');const wk=[0,1,2].flatMap(i=>periods('w',i)).filter(p=>{const x=Dt(p.key.slice(1));return x.getMonth()===d.getMonth()&&x.getFullYear()===d.getFullYear()});const short=v=>v==='on'?'✓':v==='late'?'Late':v==='no'?'✗':'—';
+return repHead('Monthly Submission Report',`${MONTHS[d.getMonth()]} ${d.getFullYear()}, SY ${S.school.sy||'2026–2027'}`)+`<p>${ms.map(s=>`${esc(s[2])}: <b>${T.filter(t=>isIn(sv(t,s,mk))).length} of ${T.length}</b> submitted`).join('. ')}.</p>
+<table class="rtab"><thead><tr><th rowspan="2">No.</th><th rowspan="2">Name of Teacher</th>${ms.map(s=>`<th rowspan="2">${esc(s[2])}</th>`).join('')}${wk.length?`<th colspan="${wk.length}">DLL/DLP (weekly)</th>`:''}</tr><tr>${wk.map(p=>`<th>${p.label}</th>`).join('')}</tr></thead><tbody>${T.map((t,i)=>`<tr><td class="c">${i+1}</td><td>${esc(t.name)}</td>${ms.map(s=>`<td class="c">${stTxt(sv(t,s,mk))}</td>`).join('')}${wk.map(p=>`<td class="c">${short(sv(t,dll,p.key))}</td>`).join('')}</tr>`).join('')}</tbody></table>
+<p class="note">✓ = submitted, Late = submitted late, ✗ = not submitted, — = no record. School calendar: DO 009, s. 2026.</p>`+repSign()}
+function repTermR(){const T=list(),i=repTerm,k='t'+(i+1)+'-'+syKey(),ts=subItems('t');
+return repHead('Term Submission Report',`Term ${i+1} (${fmtD(CAL.terms[i][0])} to ${fmtD(CAL.terms[i][1])}), SY ${S.school.sy||'2026–2027'}`)+`<table class="rtab"><thead><tr><th>No.</th><th>Name of Teacher</th><th>Position</th>${ts.map(s=>`<th>${esc(s[2])}</th>`).join('')}<th>COT</th></tr></thead><tbody>${T.map((t,n)=>`<tr><td class="c">${n+1}</td><td>${esc(t.name)}</td><td>${esc(t.position)}</td>${ts.map(s=>`<td class="c">${stTxt(sv(t,s,k))}</td>`).join('')}<td class="c">${cotDone(t)?'Done':'Not yet'}</td></tr>`).join('')}</tbody></table>
+<p class="note">COT = one full-period rated classroom observation in Term 2 or Term 3 (DM-OSEC-OUHRODI-2026-0003).</p>`+repSign()}
+function repKpi(){const K=S.school.kpi||{};const A=autoKpi();const stat=(t,a)=>{const x=kStatus(t,a);return x.includes('ok')?'Met':x?'Not yet met':'—'};
+return repHead('School Key Performance Indicators',`SY ${S.school.sy||'2026–2027'}, as of ${today8()}`)+KPI.map(([g,rows])=>`<h2 class="rg">${g}</h2><table class="rtab"><thead><tr><th>Indicator</th><th>How computed</th><th>Target</th><th>Actual</th><th>Status</th></tr></thead><tbody>${rows.map(r=>{const v=K[r[0]]||{},t=v.t??r[3],a=v.a??'';return `<tr><td>${r[1]}</td><td>${r[2]}</td><td class="c">${esc(t)||'—'}</td><td class="c">${esc(a)||'—'}</td><td class="c">${stat(t,a)}</td></tr>`}).join('')}</tbody></table>`).join('')+(A.length?`<h2 class="rg">Teacher indicators (from monitoring)</h2><table class="rtab"><tbody>${A.map(([l,a,b])=>`<tr><td>${l}</td><td class="c">${a} of ${b}</td><td class="c">${Math.round(a/b*100)}%</td></tr>`).join('')}</tbody></table>`:'')+repSign()}
+function repTeacherR(){const t=S.teachers[repTeacher]||list()[0];if(!t)return '<p>No teacher selected.</p>';const s=stats(t),g=gapItems(t),k=stageOf(t.position);
+const owedRows=SUBS.filter(x=>x[1]!=='y').map(x=>({x,ps:allPeriods(x[1]).filter(p=>p.past&&!isIn(sv(t,x,p.key)))})).filter(o=>o.ps.length);
+return repHead('Individual Teacher Monitoring Report',`SY ${S.school.sy||'2026–2027'}, as of ${today8()}`)+`<table class="rtab"><tbody><tr><td class="lab">Name</td><td>${esc(t.name)}</td><td class="lab">Position</td><td>${esc(t.position)}</td></tr><tr><td class="lab">Grade / Section</td><td>${esc(t.grade)||'—'}</td><td class="lab">Subject / Designation</td><td>${esc(t.subject)||'—'}</td></tr><tr><td class="lab">Career stage</td><td>${STAGE[k].n}</td><td class="lab">COT rubric</td><td>${STAGE[k].cot}</td></tr></tbody></table>
+<h2 class="rg">Compliance by area</h2><table class="rtab"><thead><tr>${CATS.map(c=>`<th>${c.name}</th>`).join('')}<th>Overall</th></tr></thead><tbody><tr>${CATS.map(c=>{const p=stats(t,[c]).pct;return `<td class="c">${p==null?'—':p+'%'}</td>`}).join('')}<td class="c"><b>${s.pct==null?'—':s.pct+'%'}</b></td></tr></tbody></table>
+<h2 class="rg">Items needing action (${g.length})</h2>${g.length?`<table class="rtab"><thead><tr><th>No.</th><th>Area</th><th>Item</th><th>Status</th><th>Notes / action needed</th></tr></thead><tbody>${g.map((x,i)=>`<tr><td class="c">${i+1}</td><td>${x.cat.short}</td><td>${esc(x.it[0])}</td><td class="c">${x.v==='n'?'Missing':'Partial'}</td><td>${esc((t.notes||{})[x.cat.id+x.cat.items.indexOf(x.it)])}</td></tr>`).join('')}</tbody></table>`:'<p>No gaps recorded.</p>'}
+<h2 class="rg">Overdue submissions</h2>${owedRows.length?`<table class="rtab"><thead><tr><th>Submission</th><th>Frequency</th><th>Periods with no record</th></tr></thead><tbody>${owedRows.map(o=>`<tr><td>${esc(o.x[2])}</td><td>${FREQ[o.x[1]]}</td><td>${o.ps.map(p=>p.full).join(', ')}</td></tr>`).join('')}</tbody></table>`:'<p>All past submissions are recorded.</p>'}
+<h2 class="rg">Technical assistance agreed</h2><table class="rtab"><thead><tr><th>Action</th><th>Person responsible</th><th>Target date</th></tr></thead><tbody>${'<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>'.repeat(3)}</tbody></table>`+repSign(t)}
+const repBody=()=>repSel==='summary'?repSummary():repSel==='monthly'?repMonthly():repSel==='term'?repTermR():repSel==='kpi'?repKpi():repTeacherR();
+const REPCSS='.lh{width:100%;border-collapse:collapse}.lh td{border:0;vertical-align:middle;padding:0}.lh .lg{width:15%;text-align:center}.rh p{margin:0;text-align:center;font-family:Arial,sans-serif;font-size:10pt}.rh .ol{font-family:\'Old English Text MT\',serif;font-size:12pt}.rh .big{font-size:18pt;margin:1pt 0 3pt}.rh .cap{font-size:9.5pt;font-weight:bold}.rh .sm{font-size:9pt;font-weight:normal}.rh .sch{font-size:12pt;font-weight:bold;margin-top:4pt}.rule{border-bottom:2pt solid #0b2a66;margin:6pt 0 0;font-size:2pt;line-height:2pt}.rule.thin{border-bottom:.75pt solid #0b2a66;margin-top:16pt}.rtt{font-size:13pt;text-align:center;margin:12pt 0 2pt}.rs{text-align:center;margin:0 0 10pt;font-size:10pt}.rg{font-size:11pt;margin:12pt 0 4pt}.rtab{border-collapse:collapse;width:100%;margin:4pt 0}.rtab th,.rtab td{border:1px solid #555;padding:3pt 5pt;font-size:9.5pt;vertical-align:top}.rtab th{background:#e8ecf3}.rtab .c{text-align:center}.rtab .lab{background:#f2f2f2;font-weight:bold;width:18%}.note{font-size:8.5pt;color:#444}.sig{width:100%;margin-top:18pt;border-collapse:collapse}.sig td{border:0;vertical-align:top;font-size:10pt;padding:0 8pt}.foot{text-align:center;font-size:8.5pt;color:#333;margin:3pt 0 0}.rd{font-size:7.5pt;color:#888;margin-top:6pt;text-align:center}';
+function wordDoc(title,body,land){return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(title)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>@page WordSection1{size:${land?'13in 8.5in;mso-page-orientation:landscape':'8.5in 13in'};margin:.6in .6in .6in .6in}div.WordSection1{page:WordSection1}body{font-family:Arial,sans-serif;font-size:10.5pt}${REPCSS}</style></head><body><div class="WordSection1">${body}</div></body></html>`}
+let imgMode='data';
+const okLogo=d=>typeof d==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(d);
+function lhImg(k){const d=R()[k];if(!okLogo(d))return '';return `<img src="${imgMode==='mht'?'file:///C:/tm_'+k+'.png':d}" width="76" height="76" alt="" style="width:76px;height:76px">`}
+function repHead(title,sub){const r=R();const up=s=>esc(String(s||'').toUpperCase());return `<table class="lh"><tr><td class="lg">${lhImg('logoL')}</td><td class="lt"><div class="rh"><p class="ol">Republic of the Philippines</p><p class="ol big">Department of Education</p><p class="cap">${up(r.region)}</p><p class="cap">${up(r.division)}</p>${r.district?`<p class="cap sm">${up(r.district)}</p>`:''}<p class="sch">${up(S.school.name||'[School name]')}</p></div></td><td class="lg">${lhImg('logoR')}</td></tr></table><p class="rule">&nbsp;</p><h1 class="rtt">${up(title)}</h1><p class="rs">${esc(sub)}</p>`}
+function loadLogo(file,k){if(!file)return;if(!/^image\/(png|jpeg|svg\+xml|webp|gif)$/.test(file.type)){toast('Please choose a PNG, JPG or SVG image.');return}const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const N=200,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');const w0=im.naturalWidth||im.width||N,h0=im.naturalHeight||im.height||N;const s=Math.min(N/w0,N/h0),w=w0*s,h=h0*s;x.drawImage(im,(N-w)/2,(N-h)/2,w,h);const d=c.toDataURL('image/png');if(d.length>200000){toast('That image is too large. Try a smaller logo.');return}S.school.rep=Object.assign({},S.school.rep);S.school.rep[k]=d;saveSchool();render();toast('Logo added to the letterhead.')};im.onerror=()=>toast('That image could not be read.');im.src=rd.result};rd.onerror=()=>toast('That file could not be read.');rd.readAsDataURL(file)}
+function b64utf8(s){const b=new TextEncoder().encode(s);let bin='';for(let i=0;i<b.length;i+=0x8000)bin+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(bin)}
+const wrap76=s=>s.replace(/.{1,76}/g,'$&\r\n');
+function mht(html){const r=R(),B='----=_NextPart_TeacherMonitoring';let out='MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary="'+B+'"; type="text/html"\r\n\r\n--'+B+'\r\nContent-Location: file:///C:/tm_report.htm\r\nContent-Type: text/html; charset="utf-8"\r\nContent-Transfer-Encoding: base64\r\n\r\n'+wrap76(b64utf8(html))+'\r\n';['logoL','logoR'].forEach(k=>{if(okLogo(r[k]))out+='--'+B+'\r\nContent-Location: file:///C:/tm_'+k+'.png\r\nContent-Type: image/png\r\nContent-Transfer-Encoding: base64\r\n\r\n'+wrap76(r[k].split(',')[1])+'\r\n'});return out+'--'+B+'--\r\n'}
+async function downloadReport(){const rep=REPORTS.find(x=>x[0]===repSel);const r=R();const hasLogo=okLogo(r.logoL)||okLogo(r.logoR);imgMode=hasLogo?'mht':'data';let body;try{body=repBody()}finally{imgMode='data'}const doc=wordDoc(rep[1],body,repSel!=='teacher');const data=hasLogo?mht(doc):'\ufeff'+doc;const who=repSel==='teacher'?(S.teachers[repTeacher]||list()[0]||{}).name||'':'';const fn=(rep[1]+(who?' - '+who:'')+' - '+(S.school.name||'School')+' - '+ymd(new Date())).replace(/[^\w\- .]+/g,'').slice(0,120)+'.doc';const blob=new Blob([data],{type:'application/msword'});
+if(dl){try{await dl.save({filename:fn,data:blob});toast('Report saved. Open it in Word to print.')}catch(e){toast('The download was not completed.')}return}
+try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Report downloaded. Open it in Word to print.')}catch(e){toast('Download is not available here.')}}
+function logoSlots(){const r=R();return `<div class="logos">${[['logoL','Left logo','e.g. DepEd seal or Division logo'],['logoR','Right logo','e.g. school logo']].map(([k,l,h])=>`<div class="logo-slot"><span class="lprev">${okLogo(r[k])?`<img src="${r[k]}" alt="${l}">`:'<em>None</em>'}</span><div class="lmeta"><b>${l}</b><small>${h}</small><div class="lbtns"><label class="btn small" for="up_${k}">${okLogo(r[k])?'Replace':'Upload'}</label><input type="file" id="up_${k}" data-logo="${k}" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="vh">${okLogo(r[k])?`<button class="btn small warn" data-act="logodel" data-k="${k}">Remove</button>`:''}</div></div></div>`).join('')}</div><p class="sub" style="margin:8px 0 14px">PNG with a transparent background looks best. Logos show in the preview and in the downloaded Word file.</p>`}
+
+function vReports(){const T=list();if(!T.length)return emptyState();const r=R();
+const opts=repSel==='monthly'?`<label for="repMonth">Month</label><select id="repMonth">${SYM.map((d,i)=>`<option value="${i}"${i===repMonthIdx()?' selected':''}>${MONTHS[d.getMonth()]} ${d.getFullYear()}</option>`).join('')}</select>`:repSel==='term'?`<label>Term</label><div class="seg" translate="no">${[0,1,2].map(i=>`<button data-act="repterm" data-t="${i}" aria-pressed="${repTerm===i}">Term ${i+1}</button>`).join('')}</div>`:repSel==='teacher'?`<label for="repTeacher">Teacher</label><select id="repTeacher">${T.map(t=>`<option value="${esc(t.id)}"${(repTeacher||T[0].id)===t.id?' selected':''}>${esc(t.name)}</option>`).join('')}</select>`:'';
+const f=(k,l,ph)=>`<div><label for="rep_${k}">${l}</label><input id="rep_${k}" data-rep="${k}" value="${esc(r[k])}" placeholder="${esc(ph||'')}"></div>`;
+return `<div class="finding"><div><h2>Reports</h2><p>Choose a report, check the preview, then download it as a Word file to print or submit to the District or Division office.</p></div></div>
+<div class="replay"><div class="side"><section class="panel"><h3>Choose a report</h3><div class="replist">${REPORTS.map(([id,n,d])=>`<button class="repbtn" data-act="rep" data-r="${id}" aria-pressed="${repSel===id}"><b>${n}</b><span>${d}</span></button>`).join('')}</div>${opts?`<div class="repopt">${opts}</div>`:''}<div class="toolbar" style="margin:18px 0 6px"><button class="btn pri" data-act="repdl">Download for printing (.doc)</button></div><p class="sub" style="margin:0">Opens in Microsoft Word, WPS or Google Docs. Set to long bond (8.5 × 13 in); wide reports are landscape.</p></section>
+<details class="panel"><summary>Letterhead and signatories</summary>${logoSlots()}<div class="form" style="grid-template-columns:1fr">${f('region','Region')}${f('division','Division')}${f('district','District','e.g. Ilagan East District')}${f('sid','School ID')}${f('addr','School address')}${f('contact','Contact (phone / email)','e.g. 0912 345 6789, school@deped.gov.ph')}${f('head','Prepared by (School Head)','Full name')}${f('headPos','Position','e.g. Principal I')}${f('psds','Noted by (PSDS)','Full name')}</div></details></div>
+<section class="paperwrap" aria-label="Report preview"><div class="paper${repSel!=='teacher'?' land':''}">${repBody()}</div></section></div>`}
+
+function addForm(){return `<form class="panel" id="addForm" style="margin-bottom:18px"><h3 style="margin-bottom:12px">New teacher</h3><div class="form"><div><label for="fName">Name</label><input id="fName" required placeholder="e.g. Maria Santos"></div><div><label for="fPos">Position</label><select id="fPos">${POS.map(p=>`<option>${p}</option>`).join('')}</select></div><div><label for="fGrade">Grade / Section</label><input id="fGrade" placeholder="e.g. Grade 5 – Sampaguita"></div><div><label for="fSubj">Subject / Designation</label><input id="fSubj" placeholder="e.g. Math, Adviser"></div></div><div class="toolbar" style="margin:14px 0 0"><button class="btn pri" type="submit">Save teacher</button><button class="btn" type="button" data-act="canceladd">Cancel</button></div></form>`}
+
+function vList(){const T=list();const add=showAdd?addForm():'';if(!T.length)return add+(showAdd?'':emptyState());
+const f=T.filter(t=>(!query||(t.name+' '+t.position+' '+(t.grade||'')+' '+(t.subject||'')).toLowerCase().includes(query.toLowerCase()))&&(!fStage||String(stageOf(t.position))===fStage));
+return add+`<div class="toolbar"><div class="grow"><input id="q" placeholder="Search teachers…" value="${esc(query)}" aria-label="Search"></div><select id="fStage" aria-label="Career stage" style="width:auto"><option value="">All positions</option>${[1,2,3,4].map(k=>`<option value="${k}"${fStage==k?' selected':''}>${STAGE[k].n}</option>`).join('')}</select>${showAdd?'':'<button class="btn pri" data-act="goadd">+ Add teacher</button>'}</div>
+<div class="cards">${f.map(t=>{const s=stats(t);return `<article class="card" data-act="open" data-id="${esc(t.id)}"><div class="who">${avatar(t)}<span><h3>${esc(t.name)} ${t.sample?'<span class="tag">Sample</span>':''}</h3><span class="meta">${esc(t.position)}${t.grade?' · '+esc(t.grade):''}${t.subject?' · '+esc(t.subject):''}</span></span></div><div class="meter"><i style="width:${s.pct||0}%;background:${col(s.pct)}"></i></div><div class="chips"><span class="chip">${s.pct==null?'Not yet reviewed':s.pct+'% compliance'}</span>${s.gaps?`<span class="chip r">${s.gaps} gaps</span>`:s.chk?'<span class="chip g">No gaps</span>':''}${s.u?`<span class="chip">${s.u} not yet reviewed</span>`:''}</div></article>`}).join('')||'<p>No matching teachers.</p>'}</div>`}
+
+function vDetail(){const t=S.teachers[cur];if(!t){view='guro';return vList()}const s=stats(t),k=stageOf(t.position),st=STAGE[k],g=gapItems(t);const cat=CATS.find(c=>c.id===curCat)||CATS[0];
+const info=editInfo?`<form class="panel" id="editForm" style="margin-bottom:14px"><div class="form"><div><label for="eName">Name</label><input id="eName" required value="${esc(t.name)}"></div><div><label for="ePos">Position</label><select id="ePos">${POS.map(p=>`<option${p===t.position?' selected':''}>${p}</option>`).join('')}</select></div><div><label for="eGrade">Grade / Section</label><input id="eGrade" value="${esc(t.grade)}"></div><div><label for="eSubj">Subject / Designation</label><input id="eSubj" value="${esc(t.subject)}"></div></div><div class="toolbar" style="margin:14px 0 0"><button class="btn pri" type="submit">Save</button><button class="btn" type="button" data-act="canceledit">Cancel</button></div></form>`:'';
+return `<div class="toolbar"><button class="btn small" data-act="back">← Teachers</button></div>${info}
+<div class="dhead"><div><h2 class="who">${avatar(t)}<span>${esc(t.name)} ${t.sample?'<span class="tag">Sample</span>':''}</span></h2><p style="color:var(--mute);margin:6px 0 10px">${esc(t.position)}${t.grade?' · '+esc(t.grade):''}${t.subject?' · '+esc(t.subject):''}${t.updatedAt?' · Last updated: '+new Date(t.updatedAt).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'}):''}</p>
+<div class="chips"><span class="chip b">${st.n}</span><span class="chip b">COT ${st.cot}</span><span class="chip">${s.pct==null?'Not yet reviewed':s.pct+'% compliance'}</span>${s.u?`<span class="chip">${s.u} not yet reviewed</span>`:''}</div>
+<p style="font-size:14px;margin:10px 0 0">${st.f}</p>
+<div class="toolbar" style="margin:12px 0 0">${editInfo?'':'<button class="btn small" data-act="edit">Edit details</button>'}<button class="btn small warn" data-act="del">Delete</button></div>
+${confirmDel?`<div class="confirm">This will delete ${esc(t.name)} and all of their records. This cannot be undone. <button class="btn small warn" data-act="delyes">Yes, delete</button><button class="btn small" data-act="delno">Keep</button></div>`:''}</div>
+<div class="gaps"><h3>Gaps (${g.length})</h3>${g.length?`<ul>${g.map(x=>`<li><b>${x.v==='n'?'Missing':'Partial'}:</b> ${esc(x.it[0])} <span style="color:var(--mute)">(${esc(x.cat.short)})${(t.notes||{})[x.cat.id+x.cat.items.indexOf(x.it)]?' – '+esc(t.notes[x.cat.id+x.cat.items.indexOf(x.it)]):''}</span></li>`).join('')}</ul>`:`<p style="margin:0;font-size:14px">${s.chk?'No gaps recorded.':'Start the review below.'}</p>`}</div></div>
+<div class="ctabs" role="group" aria-label="Checklist areas">${CATS.map(c=>{const cs=stats(t,[c]);return `<button data-act="cat" data-c="${c.id}" aria-pressed="${c.id===curCat}">${c.name}<small class="${cs.gaps?'bad':cs.pct===100?'ok':''}">${cs.gaps?cs.gaps+' missing':cs.pct==null?'':cs.pct+'%'}</small></button>`}).join('')}<button data-act="cat" data-c="sub" aria-pressed="${curCat==='sub'}">Submissions<small class="${owedAll(t)?'bad':'ok'}">${(()=>{const m=owedAll(t);return m?m+' missing':'✓'})()}</small></button></div>
+${curCat==='sub'?detailSub(t):`<section class="panel"><div class="toolbar" style="justify-content:space-between;margin-bottom:4px"><h3>${cat.name}</h3><button class="btn small" data-act="allc">Mark all as Complied</button></div>
+${cat.id==='c'?`<div class="box"><b>Reminder (PMES, DM-OSEC-OUHRODI-2026-0003):</b> only one rated observation, in Term 2 or 3. Do NOT:<ul>${DONTS.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>`:''}
+${cat.id==='d'?`<div class="box">COI = seen in classroom observation. NCOI = based on MOVs. *If there are IP learners, 3.5 is observed and its rating also applies to 3.2. ${k>=3?`<b>Master Teacher:</b> use the ${k===3?'Highly Proficient (x.x.3)':'Distinguished (x.x.4)'} version of the indicator from the official COT tool.`:'Wording shown is the Proficient version (DO 42, s. 2017).'}</div>`:''}
+${cat.items.map((it,i)=>{const key=cat.id+i,v=(t.checks||{})[key]||'';return `<div class="item s-${v}"><div><b>${esc(it[0])}</b><p>${esc(it[1])}</p></div><div class="seg notranslate" translate="no" role="group" aria-label="Status">${[['c','✓ Complied'],['p','Partial'],['n','✗ Missing'],['na','N/A']].map(([val,l])=>`<button data-act="set" data-k="${key}" data-v="${val}" aria-pressed="${v===val}">${l}</button>`).join('')}</div><input class="note" data-note="${key}" placeholder="Note or action needed (optional)" value="${esc((t.notes||{})[key])}" aria-label="Note for ${esc(it[0])}"></div>`}).join('')}</section>`}`}
+
+function autoKpi(){const T=list();if(!T.length)return [];return [['Teachers with complete 201 File',T.filter(done201).length,T.length],['Teachers with completed COT',T.filter(cotDone).length,T.length],['Teachers with IPCRF final rating',T.filter(t=>(t.checks||{}).c7==='c').length,T.length],['Teachers with no gaps',T.filter(t=>{const s=stats(t);return s.chk>0&&s.gaps===0}).length,T.length]]}
+function kStatus(target,actual){const tn=parseFloat(String(target).replace(/[^0-9.]/g,'')),an=parseFloat(String(actual).replace(/[^0-9.]/g,''));if(isNaN(tn)||isNaN(an)||actual==='')return '';const lower=/^\s*</.test(target)||(tn===0);const ok=lower?an<=tn:an>=tn;return ok?'<span class="ok">✓ Met</span>':'<span class="bad">✗ Not yet</span>'}
+function vKpi(){const K=S.school.kpi||{};const A=autoKpi();let met=0,tot=0;KPI.forEach(([,rows])=>rows.forEach(r=>{const v=K[r[0]]||{};const st=kStatus(v.t??r[3],v.a??'');if(st){tot++;if(st.includes('ok'))met++}}));
+return `<div class="finding"><div><h2>${tot?`${met} of ${tot} KPIs with data are met`:'School Key Performance Indicators'}</h2><p>Enter targets from the SIP/AIP and the actual results. Pre-filled targets are suggestions only.</p></div></div>
+${A.length?`<div class="figs">${A.map(([l,a,b])=>`<div class="fig"><b style="color:${col(Math.round(a/b*100))}">${Math.round(a/b*100)}%</b><span>${l} (${a}/${b})</span></div>`).join('')}</div>`:''}
+${KPI.map(([g,rows])=>`<section class="panel" style="margin-bottom:16px"><h3 style="margin-bottom:6px">${g}</h3><div class="scroll"><table class="kpi"><thead><tr><th>Indicator</th><th class="hide-s">How to compute</th><th>Target</th><th>Actual</th><th>Status</th></tr></thead><tbody>${rows.map(r=>{const v=K[r[0]]||{};return `<tr><td><b>${r[1]}</b></td><td class="hide-s">${r[2]}</td><td><input data-kpi="${r[0]}" data-f="t" value="${esc(v.t??r[3])}" aria-label="Target ${r[1]}"></td><td><input data-kpi="${r[0]}" data-f="a" value="${esc(v.a??'')}" placeholder="—" aria-label="Actual ${r[1]}"></td><td>${kStatus(v.t??r[3],v.a??'')}</td></tr>`}).join('')}</tbody></table></div></section>`).join('')}`}
+
+function vGabay(){return `<div class="finding"><div><h2>Guide to PMES, PPST and references</h2><p>Summary of the policies used in this checklist. Verify against the official copy of each memo.</p></div></div>
+<div class="dash"><section class="panel"><h3>Position and career stage (DM 089, s. 2025)</h3><div class="scroll"><table class="ref"><thead><tr><th>Position</th><th>Career stage</th><th>COT</th></tr></thead><tbody>
+<tr><td><b>Teacher I–III</b></td><td>${STAGE[1].n}</td><td style="white-space:nowrap">${STAGE[1].cot}</td></tr><tr><td><b>Teacher IV–VII</b></td><td>${STAGE[2].n}</td><td style="white-space:nowrap">${STAGE[2].cot}</td></tr><tr><td><b>Master Teacher I–II</b></td><td>${STAGE[3].n}</td><td style="white-space:nowrap">${STAGE[3].cot}</td></tr><tr><td><b>Master Teacher III–V</b></td><td>${STAGE[4].n}</td><td style="white-space:nowrap">${STAGE[4].cot}</td></tr></tbody></table></div>
+<p class="sub" style="margin-top:10px">Some sources group Master Teachers differently; check the signed DM 089, s. 2025.</p>
+<h3 style="margin-top:16px">How expectations rise</h3><div class="scroll"><table class="ref"><tbody><tr><td><b>Beginning</b></td><td>Demonstrate knowledge / understanding of…</td></tr><tr><td><b>Proficient</b></td><td>Apply / Use / Establish / Maintain…</td></tr><tr><td><b>Highly Proficient</b></td><td>Model / Work with colleagues to…</td></tr><tr><td><b>Distinguished</b></td><td>Lead / Exhibit exemplary practice…</td></tr></tbody></table></div></section>
+<section class="panel"><h3>PMES for SY 2026–2027</h3><p style="font-size:14px">Per DM-OSEC-OUHRODI-2026-0003 (Nov. 9, 2026): only <b>one</b> full-period evaluative classroom observation, in Term 2 or Term 3. The 12 indicators: 7 COIs (1.1, 1.6, 2.1, 2.2, 3.2/3.5, 5.3) and 5 NCOIs (4.2, 5.5, 6.2, 7.3, 7.4).</p><div class="box"><b>School Heads should not:</b><ul>${DONTS.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div></section></div>
+<section class="panel sec"><h3>Teacher submission schedule</h3><p class="sub">Common practice in schools. Exact deadlines are set by the school or SDO and can be edited in the Submissions tab.</p><div class="scroll"><table class="ref"><thead><tr><th>Frequency</th><th>Submissions</th></tr></thead><tbody>${Object.keys(FREQ).map(f=>`<tr><td style="white-space:nowrap"><b>${FREQ[f]}</b></td><td>${subItems(f).map(s=>`${esc(s[2])} <span style="color:var(--mute)">(${esc(dlOf(s))})</span>`).join('<br>')}</td></tr>`).join('')}</tbody></table></div><p class="sub" style="margin-top:10px">Note: DO 002, s. 2024 removes non-teaching administrative tasks from teachers. Check with the SDO which of these are still required in your school.</p></section>
+<section class="panel sec"><h3>SDO Isabela memos to cross-check</h3><p class="sub">These appeared in a search but their full text was not read. Get the official copies from the Division.</p><div class="scroll"><table class="ref"><thead><tr><th>Memo</th><th>Title</th><th>Date</th></tr></thead><tbody>${MEMOS.map(m=>`<tr><td style="white-space:nowrap"><b>${m[0]}</b></td><td>${m[1]}</td><td style="white-space:nowrap">${m[2]}</td></tr>`).join('')}</tbody></table></div>
+<p class="sub" style="margin-top:12px">Sources: <a href="https://www.deped.gov.ph/wp-content/uploads/DM_s2025_089r.pdf">DM 089, s. 2025</a> · <a href="https://deped.gov.ph/?p=1619">DO 42, s. 2017 (PPST)</a> · <a href="https://deped-isabela.com.ph/">SDO Isabela</a></p></section>`}
+
+function sample(){let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;const people=[['Ana Reyes','Teacher I','Grade 2 – Rosal','Filipino, Adviser',.55],['Ben Cruz','Teacher III','Grade 5 – Narra','Math',.8],['Carla Lim','Master Teacher I','Grade 6 – Molave','Science, LAC Leader',.95]];
+people.forEach(([name,position,grade,subject,q])=>{const checks={};CATS.forEach(c=>c.items.forEach((_,i)=>{const x=r();if(x<.85)checks[c.id+i]=r()<q?'c':r()<.5?'p':'n'}));const subs={};SUBS.forEach(s=>allPeriods(s[1]).forEach(p=>{if(!p.past&&!(p.cur&&s[1]==='y'))return;const x=r();if(x<q+.1)subs[s[0]+'@'+p.key]='on';else if(x<q+.2)subs[s[0]+'@'+p.key]='late'}));const t={id:newId(),name,position,grade,subject,checks,subs,notes:{},sample:true,updatedAt:Date.now()};S.teachers[t.id]=t;persist(t)});toast('Added 3 sample teachers. You can delete them anytime.');render()}
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;const t=S.teachers[cur];lastPop={a,k:el.dataset.k,id:el.dataset.id,s:el.dataset.s};
+if(a==='goadd'){showAdd=true;view='guro';location.hash='guro';render();setTimeout(()=>document.getElementById('fName')?.focus(),0)}
+else if(a==='canceladd'){showAdd=false;render()}
+else if(a==='sample')sample();
+else if(a==='open'){cur=el.dataset.id;view='detail';curCat='a';confirmDel=false;editInfo=false;render();window.scrollTo(0,0)}
+else if(a==='back'){view='guro';render()}
+else if(a==='cat'){curCat=el.dataset.c;render()}
+else if(a==='set'&&t){t.checks=t.checks||{};const k=el.dataset.k;t.checks[k]=t.checks[k]===el.dataset.v?undefined:el.dataset.v;if(!t.checks[k])delete t.checks[k];t.updatedAt=Date.now();persist(t);const y=window.scrollY;render();window.scrollTo(0,y)}
+else if(a==='allc'&&t){t.checks=t.checks||{};const c=CATS.find(x=>x.id===curCat);c.items.forEach((_,i)=>{if(!t.checks[c.id+i])t.checks[c.id+i]='c'});t.updatedAt=Date.now();persist(t);render();toast('Marked unreviewed items as Complied.')}
+else if(a==='edit'){editInfo=true;render()}
+else if(a==='canceledit'){editInfo=false;render()}
+else if(a==='del'){confirmDel=true;render()}
+else if(a==='delno'){confirmDel=false;render()}
+else if(a==='delyes'&&t){removeT(t.id);cur=null;view='guro';confirmDel=false;toast('Teacher deleted.');render()}
+else if(a==='freq'){curFreq=el.dataset.f;render()}
+else if(a==='subitem'){curSub[curFreq]=el.dataset.s;render()}
+else if(a==='wterm'){curTermW=+el.dataset.t;render()}
+else if(a==='rep'){repSel=el.dataset.r;render()}
+else if(a==='repterm'){repTerm=+el.dataset.t;render()}
+else if(a==='repdl'){downloadReport()}
+else if(a==='logodel'){S.school.rep=Object.assign({},S.school.rep);delete S.school.rep[el.dataset.k];saveSchool();render();toast('Logo removed.')}
+else if(a==='cyc'){const tt=S.teachers[el.dataset.id],s=SUBS.find(x=>x[0]===el.dataset.s);if(tt&&s){tt.subs=tt.subs||{};const k=s[0]+'@'+el.dataset.k,order=['','on','late','no'],nv=order[(order.indexOf(tt.subs[k]||'')+1)%4];if(nv)tt.subs[k]=nv;else delete tt.subs[k];tt.updatedAt=Date.now();persist(tt);render()}}
+else if(a==='colall'){const s=SUBS.find(x=>x[0]===el.dataset.s);if(s){const k=s[0]+'@'+el.dataset.k;let n=0;list().forEach(tt=>{tt.subs=tt.subs||{};if(!tt.subs[k]){tt.subs[k]='on';tt.updatedAt=Date.now();persist(tt);n++}});toast(n?`Marked ${n} teachers as submitted.`:'All teachers already have a record.');render()}}
+});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='addForm'){const name=document.getElementById('fName').value.trim();if(!name)return;const t={id:newId(),name,position:document.getElementById('fPos').value,grade:document.getElementById('fGrade').value.trim(),subject:document.getElementById('fSubj').value.trim(),checks:{},notes:{},updatedAt:Date.now()};S.teachers[t.id]=t;persist(t);showAdd=false;cur=t.id;view='detail';curCat='a';toast('Added '+name+'.');render()}
+else if(e.target.id==='editForm'){const t=S.teachers[cur];if(!t)return;const name=document.getElementById('eName').value.trim();if(!name)return;Object.assign(t,{name,position:document.getElementById('ePos').value,grade:document.getElementById('eGrade').value.trim(),subject:document.getElementById('eSubj').value.trim(),updatedAt:Date.now()});persist(t);editInfo=false;render()}});
+const noteTimers={};
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.note){const t=S.teachers[cur];if(!t)return;t.notes=t.notes||{};t.notes[el.dataset.note]=el.value;clearTimeout(noteTimers[t.id]);noteTimers[t.id]=setTimeout(()=>{t.updatedAt=Date.now();persist(t)},700)}else if(el.id==='q'){query=el.value;const pos=el.selectionStart;render();const q=document.getElementById('q');q.focus();q.setSelectionRange(pos,pos)}});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.logo){loadLogo(el.files&&el.files[0],el.dataset.logo);el.value='';return}if(el.id==='fStage'){fStage=el.value;render()}else if(el.id==='repMonth'){repMonth=+el.value;render()}else if(el.id==='repTeacher'){repTeacher=el.value;render()}else if(el.dataset.rep){S.school.rep=Object.assign({},S.school.rep);S.school.rep[el.dataset.rep]=el.value.trim();saveSchool();render()}else if(el.dataset.dl){S.school.deadlines=Object.assign({},S.school.deadlines);S.school.deadlines[el.dataset.dl]=el.value.trim();saveSchool()}else if(el.dataset.kpi){S.school.kpi=S.school.kpi||{};const k=S.school.kpi[el.dataset.kpi]=Object.assign({},S.school.kpi[el.dataset.kpi]);k[el.dataset.f]=el.value.trim();saveSchool();render()}else if(el.id==='schoolName'||el.id==='schoolSy'){S.school[el.id==='schoolName'?'name':'sy']=el.value.trim();saveSchool()}});
+
+function route(){const h=location.hash.slice(1);if(['dashboard','guro','pasahan','reports','kpi','gabay'].includes(h)){view=h;if(h!=='guro')showAdd=false}render()}
+window.addEventListener('hashchange',route);
+const h0=location.hash.slice(1);if(['dashboard','guro','pasahan','reports','kpi','gabay'].includes(h0))view=h0;
+
+function startLocal(){mode='local';try{const raw=localStorage.getItem(LS);if(raw){const d=JSON.parse(raw);S={teachers:d.teachers||{},school:Object.assign({name:'',sy:'2026–2027',kpi:{}},d.school)}}}catch(e){}render()}
+
+async function boot(){render();const cl=window.claude;if(!cl||typeof cl.use!=='function'){startLocal();return}cl.use('downloads').then(x=>{dl=x}).catch(()=>{});
+try{db=await cl.use('db')}catch(e){db=null}
+if(!db){startLocal();return}
+try{const u=await cl.use('user');if(u&&(await u.canEdit())===false){denied=true;mode='db';render();return}}catch(e){}
+const timer=setTimeout(()=>{if(mode==='loading'){mode='db';render();toast('Data could not be reached yet. Try refreshing later.')}},10000);
+db.collection('teachers').onSnapshot(snap=>{const next={};snap.docs.forEach(d=>{next[d.id]=Object.assign(JSON.parse(JSON.stringify(d.data())),{id:d.id})});S.teachers=next;if(!snap.metadata.fromCache)clearTimeout(timer);mode='db';requestRender()},err=>{clearTimeout(timer);mode='db';toast(errMsg(err));render()});
+db.doc('school/profile').onSnapshot(d=>{if(d.exists)S.school=Object.assign({name:'',sy:'2026–2027',kpi:{}},JSON.parse(JSON.stringify(d.data())));if(mode!=='loading')requestRender()},()=>{});
+}
+boot();
+}
+</script>
+</body>
+</html>
